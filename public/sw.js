@@ -1,4 +1,4 @@
-const CACHE_NAME = 'veriklaim-pro-v5.0';
+const CACHE_NAME = 'veriklaim-pro-v5.0.1';
 const CORE_ASSETS = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {

@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0d9488" />
   <title>VeriKlaimPro v5.0 — Verifikasi Mandiri Internal RS</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="manifest" href="./manifest.webmanifest" />
 </head>
 <body class="min-h-screen flex flex-col">
 
   <!-- TOAST NOTIFIKASI NON-PEMBLOKIR -->
-  <div id="appToast" class="no-print hidden fixed bottom-5 right-5 z-[100] max-w-sm px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs font-semibold shadow-2xl border border-slate-700 flex items-center gap-2.5">
+  <div id="appToast" class="no-print hidden fixed bottom-5 left-5 z-[100] max-w-sm px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs font-semibold shadow-2xl border border-slate-700 flex items-center gap-2.5">
     <span id="appToastDot" class="w-2.5 h-2.5 rounded-full bg-teal-400 shrink-0"></span>
     <span id="appToastMsg"></span>
   </div>
@@ -368,10 +369,16 @@
               <button type="button" id="btnSubRules" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold">52 Aturan BAK Aktif (R01–R52)</button>
               <button type="button" id="btnSubSamples" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold">57 Kasus Uji Akurat (S01–S57)</button>
             </div>
-            <input id="rulesSearchInput" type="text" placeholder="Cari kode, diagnosis, atau kata kunci..." class="w-full sm:w-72 px-3.5 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            <div class="flex items-center gap-2 w-full sm:w-80">
+              <input id="rulesSearchInput" name="vk_rules_filter" type="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" readonly placeholder="Cari kode, diagnosis, atau kata kunci..." class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-teal-500" />
+              <button type="button" id="btnClearRulesSearch" class="hidden px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold" title="Hapus pencarian">✕</button>
+            </div>
           </div>
 
-          <div id="rulesCategoryBar" class="flex flex-wrap gap-1.5"></div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div id="rulesCategoryBar" class="flex flex-wrap gap-1.5"></div>
+            <span id="rulesCountInfo" class="text-[11px] font-semibold text-slate-500"></span>
+          </div>
           <div id="rulesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[600px] overflow-y-auto custom-scroll pr-1"></div>
         </div>
       </section>
@@ -411,7 +418,7 @@
         <div id="byokKeySection">
           <label class="block text-xs font-bold text-slate-700 mb-1">Google Gemini API Key (Mode Mandiri)</label>
           <div class="flex gap-2">
-            <input id="inputApiKey" type="password" placeholder="AIzaSy..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono-code focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            <input id="inputApiKey" name="vk_gemini_secret" type="password" autocomplete="new-password" data-lpignore="true" data-1p-ignore="true" placeholder="AIzaSy..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono-code focus:outline-none focus:ring-2 focus:ring-teal-500" />
             <button type="button" id="btnToggleApiVis" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">Lihat</button>
           </div>
         </div>
