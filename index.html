@@ -3,30 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MirVEDIKA Pro v4.1 — Verifikasi Mandiri Internal RS</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; background: #f8fafc; color: #0f172a; }
-    .font-mono-code { font-family: 'JetBrains Mono', ui-monospace, monospace; }
-    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
-    .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
-    .tab-btn-active { background: #0d9488; color: #ffffff; box-shadow: 0 4px 12px -2px rgba(13, 148, 136, 0.35); }
-    .tab-btn-idle { color: #cbd5e1; }
-    .tab-btn-idle:hover { background: rgba(255, 255, 255, 0.08); color: #ffffff; }
-    @media print {
-      .no-print { display: none !important; }
-      body { background: #ffffff !important; color: #0f172a !important; }
-      main { max-width: 100% !important; padding: 0 10px !important; }
-      #printHeader { display: block !important; }
-      .print-card, .break-avoid, table tr { break-inside: avoid !important; page-break-inside: avoid !important; }
-    }
-  </style>
+  <meta name="theme-color" content="#0d9488" />
+  <title>VeriKlaimPro v5.0 — Verifikasi Mandiri Internal RS</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
 </head>
-<body class="min-h-screen flex flex-col antialiased">
+<body class="min-h-screen flex flex-col">
 
   <!-- TOAST NOTIFIKASI NON-PEMBLOKIR -->
   <div id="appToast" class="no-print hidden fixed bottom-5 right-5 z-[100] max-w-sm px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs font-semibold shadow-2xl border border-slate-700 flex items-center gap-2.5">
@@ -34,54 +15,77 @@
     <span id="appToastMsg"></span>
   </div>
 
-  <!-- HALAMAN LOGIN -->
+  <!-- HALAMAN MASUK (DUAL MODE: SERVER INTRANET RS / MANDIRI LURING) -->
   <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-slate-900 via-slate-800 to-teal-950">
     <div class="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-200/20">
       <div class="lg:col-span-5 bg-gradient-to-br from-teal-700 via-teal-800 to-slate-900 text-white p-8 flex flex-col justify-between">
         <div>
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold tracking-wide mb-5">
-            <span class="w-2 h-2 rounded-full bg-emerald-400"></span> MIRVEDIKA PRO v4.1
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span> VERIKLAIMPRO v5.0
           </div>
           <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight">Verifikasi Mandiri Internal RS</h1>
           <p class="mt-3 text-xs sm:text-sm text-teal-100/90 leading-relaxed">
-            Filter cermin pra-VEDIKA BPJS Kesehatan untuk tim Case Mix, Koder, DPJP, dan Farmasi. Memadukan <strong>52 Aturan BAK</strong>, rekonsiliasi lintas-halaman, sensor PII, dan <strong>Gemini Vision / PDF Native</strong>.
+            Audit pra-VEDIKA BPJS Kesehatan untuk tim Case Mix, Koder, DPJP, dan Farmasi. Memadukan <strong>52/52 Aturan BAK Aktif</strong>, <strong>Pembanding Tarif INA-CBG</strong>, <strong>OCR &amp; Sensor PII Lokal</strong>, serta <strong>Gemini Helium / 4</strong>.
           </p>
         </div>
         <div class="mt-8 space-y-2.5 text-xs text-teal-100/90">
-          <div class="flex items-center gap-2"><span class="w-5 h-5 rounded-lg bg-white/10 flex items-center justify-center font-bold text-emerald-300">1</span> 52 Aturan BAK + 57 Kasus Uji + 16 CDI</div>
-          <div class="flex items-center gap-2"><span class="w-5 h-5 rounded-lg bg-white/10 flex items-center justify-center font-bold text-emerald-300">2</span> Mode Sensor PII &amp; Query WhatsApp per Peran</div>
-          <div class="flex items-center gap-2"><span class="w-5 h-5 rounded-lg bg-white/10 flex items-center justify-center font-bold text-emerald-300">3</span> Batch Prioritas Rupiah, CSV &amp; Log Kalibrasi Pilot</div>
+          <div class="flex items-center gap-2"><span class="w-5 h-5 rounded-lg bg-white/10 flex items-center justify-center font-bold text-emerald-300">1</span> 52/52 Aturan BAK Luring + 57 Kasus Uji + 16 CDI</div>
+          <div class="flex items-center gap-2"><span class="w-5 h-5 rounded-lg bg-white/10 flex items-center justify-center font-bold text-emerald-300">2</span> 100% Offline-First (Tanpa CDN) + OCR Scan Lokal</div>
+          <div class="flex items-center gap-2"><span class="w-5 h-5 rounded-lg bg-white/10 flex items-center justify-center font-bold text-emerald-300">3</span> Siap Server Intranet RS (RBAC, SQLite, Proxy AI)</div>
         </div>
       </div>
 
       <div class="lg:col-span-7 p-8 sm:p-10 flex flex-col justify-center">
-        <div class="mb-6">
-          <h2 class="text-xl font-extrabold text-slate-900">Masuk Meja Case Mix</h2>
-          <p class="text-xs text-slate-500 mt-1">Gunakan akun default <code class="font-mono-code bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">admin / admin</code> dan isi nama pemeriksa untuk kop cetak &amp; log.</p>
+        <div class="mb-5 flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900">Masuk Meja Case Mix</h2>
+            <p id="loginModeSubtitle" class="text-xs text-slate-500 mt-1">Memeriksa koneksi Server Intranet RS...</p>
+          </div>
+          <span id="serverStatusPill" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-slate-100 text-slate-600 border border-slate-200 whitespace-nowrap">Mendeteksi...</span>
         </div>
-        <form id="loginForm" class="space-y-4">
+
+        <!-- FORM LOGIN SERVER RS (RBAC + JWT) -->
+        <form id="serverLoginForm" class="hidden space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Username RS</label>
+              <input id="serverLoginUser" type="text" autocomplete="username" required placeholder="admin / verifikator / koder" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Password</label>
+              <input id="serverLoginPass" type="password" autocomplete="current-password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            </div>
+          </div>
+          <div id="serverLoginError" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700"></div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-sm shadow-lg shadow-teal-600/25 transition-colors">
+            Masuk ke Server Intranet RS
+          </button>
+          <p class="text-[11px] text-slate-500 text-center">
+            Akun dikelola terpusat oleh Admin RS dengan pencatatan Audit Trail &amp; riwayat bebas PII.
+          </p>
+        </form>
+
+        <!-- FORM MASUK MANDIRI LURING (GITHUB PAGES / PC OFFLINE TANPA SERVER) -->
+        <form id="standaloneLoginForm" class="hidden space-y-4">
+          <div class="p-3 rounded-xl bg-teal-50 border border-teal-200 text-[11px] text-teal-900 leading-relaxed">
+            <strong>Mode Mandiri Lokal (Browser):</strong> Aplikasi berjalan 100% di browser tanpa server backend. Data pasien tidak disimpan mentah di penyimpanan lokal.
+          </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Pemeriksa / Verifikator</label>
             <input id="loginAuditorName" type="text" required placeholder="Contoh: dr. Siti Rahma / Tim Case Mix" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1.5">Username</label>
-              <input id="loginUser" type="text" value="admin" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1.5">Password</label>
-              <input id="loginPass" type="password" value="admin" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
-            </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Tipe Rumah Sakit &amp; Regional (Pembanding INA-CBG)</label>
+            <select id="loginHospitalTier" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-teal-500"></select>
           </div>
-          <div id="loginError" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700"></div>
           <button type="submit" class="w-full py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-sm shadow-lg shadow-teal-600/25 transition-colors">
-            Masuk ke MirVEDIKA Pro
+            Mulai Verifikasi Mandiri (Luring)
           </button>
         </form>
+
         <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-          <span>Berjalan 100% lokal di browser (aman untuk PC RS)</span>
-          <span class="font-mono-code font-semibold text-teal-700">v4.1 Stable</span>
+          <span>Bebas CDN eksternal • Aman untuk intranet RS</span>
+          <span class="font-mono-code font-semibold text-teal-700">v5.0 Production</span>
         </div>
       </div>
     </div>
@@ -93,8 +97,8 @@
     <div id="printHeader" class="hidden border-b-2 border-slate-900 pb-3 mb-5 px-6 pt-4">
       <div class="flex items-start justify-between">
         <div>
-          <div class="text-lg font-extrabold tracking-tight text-slate-900">MIRVEDIKA PRO — LAPORAN VERIFIKASI MANDIRI INTERNAL RS</div>
-          <div class="text-xs text-slate-600">Audit Pra-VEDIKA BPJS Kesehatan • 52 Aturan BAK &amp; Rekonsiliasi Lintas-Halaman</div>
+          <div class="text-lg font-extrabold tracking-tight text-slate-900">VERIKLAIMPRO v5.0 — LAPORAN VERIFIKASI MANDIRI INTERNAL RS</div>
+          <div class="text-xs text-slate-600">Audit Pra-VEDIKA BPJS Kesehatan • 52 Aturan BAK, Rekonsiliasi Lintas-Halaman &amp; Pembanding INA-CBG</div>
         </div>
         <div class="text-right text-xs text-slate-700">
           <div>Pemeriksa: <strong id="printAuditorName">-</strong></div>
@@ -108,31 +112,35 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="flex flex-wrap items-center justify-between gap-3 py-3 border-b border-slate-800">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-teal-400 to-teal-600 flex items-center justify-center font-extrabold text-slate-950 shadow-lg text-sm">MV</div>
+            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-teal-400 to-teal-600 flex items-center justify-center font-extrabold text-slate-950 shadow-lg text-sm">VK</div>
             <div>
               <div class="flex items-center gap-2">
-                <h1 class="text-base sm:text-lg font-extrabold tracking-tight">MirVEDIKA Pro</h1>
-                <span class="px-1.5 py-0.5 rounded-md bg-teal-500/20 border border-teal-400/30 text-[10px] font-mono-code text-teal-300">v4.1</span>
+                <h1 class="text-base sm:text-lg font-extrabold tracking-tight">VeriKlaimPro</h1>
+                <span class="px-1.5 py-0.5 rounded-md bg-teal-500/20 border border-teal-400/30 text-[10px] font-mono-code text-teal-300">v5.0</span>
+                <span id="headerModeBadge" class="px-1.5 py-0.5 rounded-md bg-slate-800 border border-slate-700 text-[10px] font-bold text-slate-300">Lokal</span>
               </div>
-              <p class="text-[11px] text-slate-300">Verifikasi Mandiri Internal RS</p>
+              <p class="text-[11px] text-slate-300">Verifikasi Mandiri Internal RS Pra-VEDIKA</p>
             </div>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
             <span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-800 border border-slate-700 text-[11px] text-slate-300">
               <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-              <span id="headerAuditorName">Administrator Case Mix</span>
+              <span id="headerAuditorName">Tim Case Mix</span>
             </span>
+            <button type="button" id="btnOpenAdminModal" class="hidden px-3 py-1.5 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/30 text-xs font-bold text-purple-100">
+              Admin RS
+            </button>
             <button type="button" id="btnOpenPilotLogModal" class="px-3 py-1.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/30 text-xs font-bold text-indigo-100 flex items-center gap-1.5">
               <span>Log Uji Coba</span>
               <span id="pilotLogCountBadge" class="px-1.5 py-0.5 text-[10px] rounded-full bg-indigo-400/30 text-white">0</span>
             </button>
             <button type="button" id="btnApiKeyStatus" class="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-xs font-bold text-amber-200 flex items-center gap-2">
               <span id="apiStatusDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-              <span id="apiStatusLabel">Mode Luring: Parser + 52 BAK</span>
+              <span id="apiStatusLabel">Mode Luring: 52/52 BAK</span>
             </button>
-            <button type="button" id="btnLogout" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-600/80 border border-slate-700 text-xs font-semibold text-slate-300 hover:text-white transition-colors">
-              Keluar
+            <button type="button" id="btnLogout" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-600/80 border border-slate-700 text-xs font-semibold text-slate-300 hover:text-white transition-colors" title="Keluar dan bersihkan seluruh data pasien dari memori">
+              Keluar &amp; Bersihkan
             </button>
           </div>
         </div>
@@ -147,11 +155,6 @@
       </div>
     </header>
 
-    <!-- PERINGATAN CDN PDF.JS JIKA OFFLINE -->
-    <div id="cdnWarningBanner" class="no-print hidden bg-amber-50 border-b border-amber-200 px-4 py-2 text-center text-xs font-semibold text-amber-900">
-      Peringatan: Pustaka pembaca PDF (<code class="font-mono-code">pdf.js</code>) belum termuat dari internet. Fitur tempel teks CPPT &amp; 52 Aturan BAK tetap aktif penuh, namun unggah PDF memerlukan akses CDN.
-    </div>
-
     <!-- KONTEN UTAMA -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
 
@@ -163,7 +166,7 @@
             <div class="flex items-center justify-between">
               <div>
                 <h2 class="text-sm font-extrabold text-slate-900">Input Berkas Klaim / CPPT</h2>
-                <p class="text-[11px] text-slate-500">Unggah PDF SIMRS, foto scan, atau tempel teks berkas</p>
+                <p class="text-[11px] text-slate-500">Unggah PDF SIMRS, foto scan (OCR lokal), atau tempel teks</p>
               </div>
               <button type="button" id="btnResetVerify" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] font-bold text-slate-700">Bersihkan</button>
             </div>
@@ -172,7 +175,7 @@
             <div id="dropZone" class="border-2 border-dashed border-slate-300 hover:border-teal-500 rounded-2xl p-4 bg-slate-50/70 transition-colors text-center cursor-pointer">
               <input id="fileUploadInput" type="file" accept=".pdf,.txt,.png,.jpg,.jpeg,.webp" class="hidden" />
               <div class="text-xs font-bold text-slate-700">Klik atau seret PDF Bundling / Foto Scan / TXT ke sini</div>
-              <div class="text-[11px] text-slate-500 mt-1">Ekstraksi berbaris otomatis + baca SEP, Resume, Tagihan &amp; Laporan Operasi</div>
+              <div class="text-[11px] text-slate-500 mt-1">Ekstraksi berbaris 100% lokal (tanpa CDN) + dukungan OCR Scan lokal</div>
             </div>
 
             <!-- CHIP FILE TERUNGGAH -->
@@ -182,12 +185,14 @@
                 <div id="uploadedFileMeta" class="text-[10px] text-teal-700">-</div>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" id="btnRunLocalOcr" class="hidden px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold">OCR Lokal</button>
                 <button type="button" id="btnPreviewUploadedPdf" class="hidden px-2.5 py-1 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold">Preview PDF</button>
                 <button type="button" id="btnClearFile" class="px-2 py-1 rounded-lg bg-white hover:bg-rose-50 border border-teal-200 text-rose-700 text-[11px] font-bold">Hapus</button>
               </div>
             </div>
 
             <div id="pdfScanNotice" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900 leading-relaxed"></div>
+            <div id="ocrProgressBanner" class="hidden p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-[11px] font-semibold text-indigo-900"></div>
 
             <!-- METADATA KLAIM -->
             <div class="grid grid-cols-2 gap-2.5">
@@ -219,6 +224,10 @@
                 <label class="block text-[11px] font-bold text-slate-600 mb-1">ICD-10 Sekunder (opsional)</label>
                 <input id="inputDiagSekunder" type="text" placeholder="mis. I10, E11.9, R00.0" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-mono-code" />
               </div>
+              <div class="col-span-2">
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Tipe RS &amp; Regional (Estimasi INA-CBG)</label>
+                <select id="inputHospitalTier" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs bg-white"></select>
+              </div>
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200">
@@ -228,7 +237,7 @@
               </label>
               <label class="flex items-center gap-2 text-xs font-bold text-teal-800 cursor-pointer" title="Samarkan identitas pasien sebelum dikirim ke Gemini API">
                 <input id="checkPiiMaskMode" type="checkbox" checked class="rounded border-teal-400 text-teal-600 focus:ring-teal-500" />
-                <span>Mode Sensor PII (Aman Privasi)</span>
+                <span>Mode Sensor PII (UU PDP)</span>
               </label>
             </div>
 
@@ -243,16 +252,16 @@
             <div id="piiMaskStatusBanner" class="hidden p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] text-emerald-900 font-medium"></div>
 
             <!-- TEXTAREA CPPT -->
-            <textarea id="cpptTextarea" rows="10" placeholder="Tempel teks SEP, Resume Pulang, CPPT, Laporan Operasi, Lab/Radiologi, dan Rincian Tagihan di sini — atau unggah PDF di atas..." class="w-full p-3 rounded-2xl border border-slate-300 text-xs font-mono-code leading-relaxed focus:outline-none focus:ring-2 focus:ring-teal-500 custom-scroll"></textarea>
+            <textarea id="cpptTextarea" rows="9" placeholder="Tempel teks SEP, Resume Pulang, CPPT, Laporan Operasi, Lab/Radiologi, dan Rincian Tagihan di sini — atau unggah PDF/Scan di atas..." class="w-full p-3 rounded-2xl border border-slate-300 text-xs font-mono-code leading-relaxed focus:outline-none focus:ring-2 focus:ring-teal-500 custom-scroll"></textarea>
 
             <!-- TOMBOL KASUS CEPAT -->
             <div class="space-y-1.5">
               <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Uji Cepat Kasus Rawan Pending (Data Dummy):</div>
               <div class="flex flex-wrap gap-1.5">
-                <button type="button" data-quick-sample="s55" class="btn-quick-sample px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-[11px] font-bold text-rose-800">S55: Katarak + Afakia/IOL</button>
-                <button type="button" data-quick-sample="s56" class="btn-quick-sample px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-[11px] font-bold text-amber-800">S56: IGD Tachycardia &amp; PRB</button>
-                <button type="button" data-quick-sample="s57" class="btn-quick-sample px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-[11px] font-bold text-indigo-800">S57: Multi-SEP &amp; Beda Kelas</button>
-                <button type="button" data-quick-sample="s21" class="btn-quick-sample px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 border border-sky-200 text-[11px] font-bold text-sky-800">S21: TB + Pneumonia</button>
+                <button type="button" data-quick-sample="s55" class="btn-quick-sample px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-[11px] font-bold text-rose-800">S55: Katarak + IOL</button>
+                <button type="button" data-quick-sample="s56" class="btn-quick-sample px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-[11px] font-bold text-amber-800">S56: IGD R00.0 &amp; PRB</button>
+                <button type="button" data-quick-sample="s57" class="btn-quick-sample px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-[11px] font-bold text-indigo-800">S57: Multi-SEP &amp; Kelas</button>
+                <button type="button" data-quick-sample="s53" class="btn-quick-sample px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 border border-sky-200 text-[11px] font-bold text-sky-800">S53: KLL &amp; Unbundling</button>
               </div>
             </div>
 
@@ -272,17 +281,17 @@
           <!-- PANEL HASIL KANAN -->
           <div class="lg:col-span-7 space-y-4">
             <div id="verifyEmptyState" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-10 text-center space-y-3">
-              <div class="w-14 h-14 mx-auto rounded-2xl bg-teal-50 border border-teal-200 flex items-center justify-center text-teal-700 font-extrabold text-xl">MV</div>
+              <div class="w-14 h-14 mx-auto rounded-2xl bg-teal-50 border border-teal-200 flex items-center justify-center text-teal-700 font-extrabold text-xl">VK</div>
               <h3 class="text-base font-extrabold text-slate-900">Siap Membedah Berkas Klaim Pra-VEDIKA</h3>
               <p class="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
-                Unggah PDF klaim SIMRS atau klik salah satu tombol <strong>Uji Cepat</strong> di sebelah kiri, lalu tekan <strong>Verifikasi Klaim Sekarang</strong> untuk melihat Tabel Rekonsiliasi Lintas-Halaman, Temuan 52 BAK, Query WhatsApp per Peran, dan Panel Kalibrasi Pilot.
+                Unggah PDF/foto klaim SIMRS atau klik salah satu tombol <strong>Uji Cepat</strong> di sebelah kiri, lalu tekan <strong>Verifikasi Klaim Sekarang</strong> untuk melihat Pembanding INA-CBG, Tabel Rekonsiliasi, 52/52 Aturan BAK, Peluang CDI, dan Query WA per Peran.
               </p>
             </div>
 
             <div id="verifyLoadingState" class="hidden bg-white rounded-2xl border border-teal-200 shadow-sm p-10 text-center space-y-3">
               <div class="w-10 h-10 mx-auto border-4 border-teal-200 border-t-teal-600 rounded-full animate-spin"></div>
               <div id="verifyLoadingText" class="text-sm font-extrabold text-slate-900">Menganalisis berkas klaim...</div>
-              <div class="text-xs text-slate-500">Menjalankan ekstraksi lintas-halaman, 52 Aturan BAK, dan sinkronisasi AI (jika aktif).</div>
+              <div class="text-xs text-slate-500">Menjalankan ekstraksi lintas-halaman, 52/52 Aturan BAK, estimasi INA-CBG, dan sinkronisasi AI (jika aktif).</div>
             </div>
 
             <div id="verifyResultArea" class="hidden space-y-4"></div>
@@ -296,14 +305,14 @@
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 class="text-base font-extrabold text-slate-900">Verifikasi Massal &amp; Prioritas Risiko Rupiah</h2>
-              <p class="text-xs text-slate-500">Unggah banyak PDF sekaligus (100% lokal bebas rate limit). Otomatis urut berdasarkan <strong>Nominal Tagihan × Risiko Pending</strong>.</p>
+              <p class="text-xs text-slate-500">Unggah banyak PDF sekaligus (100% lokal bebas rate limit). Otomatis urut berdasarkan <strong>Nominal Tagihan × Risiko Pending</strong> + Estimasi INA-CBG.</p>
             </div>
             <div class="flex flex-wrap gap-2">
               <label class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold cursor-pointer">
                 + Unggah Banyak PDF/TXT
                 <input id="batchFileInput" type="file" multiple accept=".pdf,.txt" class="hidden" />
               </label>
-              <button type="button" id="btnLoadBatchSamples" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 text-xs font-bold">Muat 5 Pasien Uji</button>
+              <button type="button" id="btnLoadBatchSamples" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 text-xs font-bold">Muat 7 Pasien Uji</button>
               <button type="button" id="btnExportBatchCsv" class="hidden px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Unduh CSV / Excel</button>
               <button type="button" id="btnClearBatch" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Bersihkan</button>
             </div>
@@ -356,8 +365,8 @@
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex gap-2">
-              <button type="button" id="btnSubRules" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold">52 Aturan BAK BPJS (R01–R52)</button>
-              <button type="button" id="btnSubSamples" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold">57 Kasus Uji Rawan Pending (S01–S57)</button>
+              <button type="button" id="btnSubRules" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold">52 Aturan BAK Aktif (R01–R52)</button>
+              <button type="button" id="btnSubSamples" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold">57 Kasus Uji Akurat (S01–S57)</button>
             </div>
             <input id="rulesSearchInput" type="text" placeholder="Cari kode, diagnosis, atau kata kunci..." class="w-full sm:w-72 px-3.5 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500" />
           </div>
@@ -367,15 +376,15 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 5: RIWAYAT AUDIT ==================== -->
+      <!-- ==================== TAB 5: RIWAYAT AUDIT (PII-SAFE) ==================== -->
       <section id="tab-history" class="tab-panel hidden space-y-4">
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
-          <div class="flex items-center justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="text-base font-extrabold text-slate-900">Riwayat Verifikasi Mandiri</h2>
-              <p class="text-xs text-slate-500">Tersimpan secara lokal di browser komputer ini.</p>
+              <h2 class="text-base font-extrabold text-slate-900">Riwayat Verifikasi Mandiri (Bebas PII)</h2>
+              <p id="historyStorageHint" class="text-xs text-slate-500">Hanya menyimpan ringkasan tersensor (tanpa nama/NIK/RM mentah pasien) demi kepatuhan UU PDP.</p>
             </div>
-            <button type="button" id="btnClearHistory" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold">Hapus Semua Riwayat</button>
+            <button type="button" id="btnClearHistory" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold">Hapus Riwayat</button>
           </div>
           <div id="historyListContainer" class="space-y-2.5"></div>
         </div>
@@ -383,20 +392,24 @@
     </main>
   </div>
 
-  <!-- ==================== MODAL API KEY GEMINI ==================== -->
+  <!-- ==================== MODAL PENGATURAN AI GEMINI ==================== -->
   <div id="apiKeyModal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
       <div class="flex items-start justify-between">
         <div>
-          <h3 class="text-base font-extrabold text-slate-900">Pengaturan Gemini Vision &amp; PDF Native</h3>
-          <p class="text-xs text-slate-500 mt-0.5">Kunci API hanya disimpan di browser lokal Anda, tidak pernah dikirim ke server lain selain Google Gemini.</p>
+          <h3 class="text-base font-extrabold text-slate-900">Pengaturan Gemini AI &amp; PDF Native</h3>
+          <p id="apiModalSubtitle" class="text-xs text-slate-500 mt-0.5">Kunci API dikirim melalui HTTP header x-goog-api-key (tidak pernah via URL).</p>
         </div>
         <button type="button" id="btnCloseApiModal" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 font-bold text-sm">✕</button>
       </div>
 
+      <div id="serverProxyNotice" class="hidden p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 leading-relaxed">
+        <strong>Proxy Server RS Aktif:</strong> Kunci API Gemini dikelola aman di server intranet RS (<code class="font-mono-code">.env</code>) dan tidak pernah terekspos ke browser. Pilih model di bawah untuk audit AI.
+      </div>
+
       <div class="space-y-3">
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Google Gemini API Key</label>
+        <div id="byokKeySection">
+          <label class="block text-xs font-bold text-slate-700 mb-1">Google Gemini API Key (Mode Mandiri)</label>
           <div class="flex gap-2">
             <input id="inputApiKey" type="password" placeholder="AIzaSy..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono-code focus:outline-none focus:ring-2 focus:ring-teal-500" />
             <button type="button" id="btnToggleApiVis" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">Lihat</button>
@@ -406,21 +419,22 @@
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Model Gemini Aktif</label>
           <select id="selectGeminiModel" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white font-semibold">
-            <option value="gemini-4-hydrogen">gemini-4-hydrogen (Default • Seimbang &amp; Tajam)</option>
-            <option value="gemini-3.8-flash">gemini-3.8-flash (Cepat &amp; Hemat Harian)</option>
+            <option value="gemini-helium">gemini-helium (Default Baru • Cepat &amp; PDF Optimal)</option>
+            <option value="gemini-4-hydrogen">gemini-4-hydrogen (Seimbang &amp; Tajam)</option>
+            <option value="gemini-3.8-flash">gemini-3.8-flash (Hemat Harian)</option>
             <option value="gemini-4-neon">gemini-4-neon (Rekonsiliasi Lintas-Halaman Kompleks)</option>
             <option value="gemini-4-carbon">gemini-4-carbon (Audit Klinis Mendalam / Banding)</option>
           </select>
         </div>
 
         <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
-          <label class="flex items-center gap-2 font-semibold text-slate-800 cursor-pointer">
+          <label id="sessionOnlyKeyWrap" class="flex items-center gap-2 font-semibold text-slate-800 cursor-pointer">
             <input id="checkSessionOnlyKey" type="checkbox" checked class="rounded border-slate-300 text-teal-600" />
-            <span>Simpan hanya untuk sesi ini (otomatis terhapus saat tab ditutup — aman untuk PC bersama)</span>
+            <span>Simpan hanya untuk sesi ini (terhapus saat tab ditutup — aman untuk PC bersama)</span>
           </label>
           <label class="flex items-center gap-2 font-semibold text-slate-700 cursor-pointer">
             <input id="checkNativePdfMode" type="checkbox" checked class="rounded border-slate-300 text-teal-600" />
-            <span>Kirim PDF Native utuh (≤ 14 MB) agar halaman tengah/Laporan Operasi tidak terpotong</span>
+            <span>Kirim PDF Native utuh (≤ 14 MB) saat Sensor PII dimatikan</span>
           </label>
           <label class="flex items-center gap-2 font-semibold text-slate-700 cursor-pointer">
             <input id="checkVisionFallback" type="checkbox" checked class="rounded border-slate-300 text-teal-600" />
@@ -429,7 +443,7 @@
         </div>
 
         <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900 leading-relaxed">
-          <strong>Catatan Privasi RS:</strong> Gunakan <strong>Paid Tier</strong> bila mengunggah berkas pasien asli tanpa Sensor PII. Pada <strong>Free Tier</strong>, aktifkan selalu <strong>Mode Sensor PII</strong> atau pakai data dummy.
+          <strong>Catatan Privasi RS (UU PDP):</strong> Selalu aktifkan <strong>Mode Sensor PII</strong> atau gunakan <strong>OCR Lokal</strong> terlebih dahulu pada berkas scan sebelum mengirim ke AI.
         </div>
 
         <div id="apiTestStatusBox" class="hidden p-3 rounded-xl text-xs font-semibold"></div>
@@ -471,7 +485,7 @@
       <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200">
         <div>
           <h3 class="text-base font-extrabold text-slate-900">Log Kalibrasi Uji Coba Case Mix (Pilot)</h3>
-          <p class="text-xs text-slate-500">Rekap presisi temuan &amp; usulan aturan BAK baru (R53+) untuk laporan manajemen RS.</p>
+          <p id="pilotModalSubtitle" class="text-xs text-slate-500">Rekap presisi temuan &amp; usulan aturan BAK baru (R53+) untuk laporan manajemen RS.</p>
         </div>
         <button type="button" id="btnClosePilotModal" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 font-bold">✕</button>
       </div>
@@ -489,1986 +503,46 @@
     </div>
   </div>
 
-  <script>
-    (function () {
-      'use strict';
-
-      // =========================================================================
-      // 1. UTILITAS DASAR, STORAGE AMAN & TOAST
-      // =========================================================================
-      const memStore = {};
-      const safeStorage = {
-        getItem: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return memStore[k] || null; } },
-        setItem: function (k, v) { try { window.localStorage.setItem(k, String(v)); } catch (e) { memStore[k] = String(v); } },
-        removeItem: function (k) { try { window.localStorage.removeItem(k); } catch (e) { delete memStore[k]; } }
-      };
-      const safeSession = {
-        getItem: function (k) { try { return window.sessionStorage.getItem(k); } catch (e) { return memStore['s_' + k] || null; } },
-        setItem: function (k, v) { try { window.sessionStorage.setItem(k, String(v)); } catch (e) { memStore['s_' + k] = String(v); } },
-        removeItem: function (k) { try { window.sessionStorage.removeItem(k); } catch (e) { delete memStore['s_' + k]; } }
-      };
-
-      function byId(id) { return document.getElementById(id); }
-      function toggleEl(id, show) { const el = byId(id); if (el) el.classList.toggle('hidden', !show); }
-      function escapeHtml(str) {
-        return String(str == null ? '' : str)
-          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-      }
-      function normalizeText(s) { return String(s || '').toLowerCase().replace(/\s+/g, ' ').trim(); }
-      function formatRupiah(n) {
-        const num = Number(n) || 0;
-        return 'Rp ' + Math.round(num).toLocaleString('id-ID');
-      }
-
-      let toastTimer = null;
-      function showToast(msg, type) {
-        const box = byId('appToast');
-        const dot = byId('appToastDot');
-        const txt = byId('appToastMsg');
-        if (!box || !txt) return;
-        txt.textContent = msg;
-        dot.className = 'w-2.5 h-2.5 rounded-full shrink-0 ' + (type === 'err' ? 'bg-rose-400' : type === 'warn' ? 'bg-amber-400' : 'bg-teal-400');
-        box.classList.remove('hidden');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () { box.classList.add('hidden'); }, 3200);
-      }
-
-      function copyToClipboard(text, label) {
-        const done = function () { showToast((label || 'Teks') + ' berhasil disalin ke clipboard.'); };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text, done); });
-        } else {
-          fallbackCopy(text, done);
-        }
-      }
-      function fallbackCopy(text, cb) {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); } catch (e) {}
-        document.body.removeChild(ta);
-        if (cb) cb();
-      }
-
-      // =========================================================================
-      // 2. KONSTANTA & STATE APLIKASI
-      // =========================================================================
-      const MAX_NATIVE_PDF_BYTES = 14 * 1024 * 1024;
-      const VALID_MODELS = ['gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-4-neon', 'gemini-4-carbon'];
-      let currentAuditorName = 'Administrator Case Mix';
-      let uploadedAttachments = [];
-      let lastUploadedPdfFile = null;
-      let lastUploadedPdfBase64 = '';
-      let lastUploadedPdfNumPages = 0;
-      let lastUploadedPdfPageTexts = [];
-      let lastUploadedFileName = '';
-      let lastUploadedIsScanned = false;
-      let cachedOriginalRawText = '';
-      let lastVerifyResult = null;
-      let lastVerifyPayload = null;
-      let revisionBaseline = null;
-      let verificationHistory = [];
-      let pilotLogs = [];
-      let batchRecords = [];
-      let batchResults = [];
-      let selectedBatchFilter = 'all';
-      let activeRulesSubView = 'rules';
-      let selectedRuleCategory = 'Semua';
-      let pdfModalDoc = null;
-      let pdfModalPage = 1;
-      let pdfModalScale = 1.25;
-      let pdfModalFileName = '';
-      let pdfModalFileRef = null;
-      let resetPilotArmed = false;
-
-      if (window.pdfjsLib) {
-        window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-      } else {
-        toggleEl('cdnWarningBanner', true);
-      }
-
-      // =========================================================================
-      // 3. BASIS DATA 52 ATURAN BAK BPJS KESEHATAN (R01-R52)
-      // =========================================================================
-      const RAW_RULES = [
-        ['R01','Koding','Kombinasi TB Paru + Pneumonia (A15 + J18.9)','TB Paru aktif dengan gambaran infiltrat paru tidak boleh dikoding terpisah dengan J18.9 kecuali ada bukti kultur/klinis pneumonia bakterial sekunder tersendiri.','Gabungkan ke kode TB (A15.x) atau lengkapi bukti pneumonia sekunder.'],
-        ['R02','Koding','Kode Stunting E45 di Pelayanan RS','Kode E45 (Retarded development following protein-energy malnutrition) sering ditolak VEDIKA bila tanpa kurva WHO Z-score & tatalaksana gizi khusus.','Gunakan kode malnutrisi spesifik (E43/E44) beserta bukti antropometri.'],
-        ['R03','Koding','Kode Z09.8 di IGD / Poli Gigi / Kunjungan Akut','Z09.8 (Follow-up exam) tidak sah sebagai diagnosis utama di IGD atau pelayanan tindakan akut baru.','Ubah ke diagnosis klinis aktual atau kode kontrol yang tepat di poli lanjutan.'],
-        ['R04','Koding','Tachycardia (R00.0) Bertentangan dengan TTV/EKG','Diagnosis R00.0/I47 gugur bila nadi < 100 x/menit dan hasil EKG menunjukkan Sinus Rhythm normal.','Hapus kode R00.0 atau lampirkan bukti strip EKG takikardia saat kejadian.'],
-        ['R05','Koding','Kombinasi Hipertensi + Penyakit Jantung/Ginjal','I10 tidak boleh dipisah dengan I50/N18; wajib menggunakan kode kombinasi I11.x, I12.x, atau I13.x sesuai kaidah ICD-10.','Gunakan kode kombinasi I11/I12/I13 sesuai bukti ekokardiografi/lab ginjal.'],
-        ['R06','Koding','Diabetes Mellitus dengan Komplikasi (E11.x)','E11.9 (tanpa komplikasi) tidak konsisten bila pasien dirawat karena ulkus kaki, nefropati, atau ketoasidosis.','Gunakan digit keempat spesifik (E11.5, E11.2, E11.1, E11.7).'],
-        ['R07','Koding','Anemia pada Keganasan / CKD (D63.0 / D63.8)','Anemia sekunder akibat keganasan/CKD menggunakan kode dagger-asterisk, tidak boleh berdiri sendiri sebagai D64.9 utama kecuali fokus transfusi.','Lampirkan Hb pre-post transfusi dan sesuaikan urutan diagnosis.'],
-        ['R08','Koding','Sepsis (A41.9) Tanpa Kriteria SOFA / Kultur','Klaim Sepsis wajib disertai skor SOFA >= 2, disfungsi organ, tanda infeksi jelas, serta terapi antibiotik intravena adekuat.','Lengkapi lembar SOFA, laktat/prokalsitonin, dan terapi sepsis di CPPT.'],
-        ['R09','Koding','Gagal Napas (J96.x) Tanpa Bukti AGD / SpO2','J96.0/J96.9 wajib didukung AGD (PaO2 < 60 / PaCO2 > 50) atau hipoksemia berat disertai terapi oksigenasi intensif/ventilator.','Lampirkan hasil AGD/SpO2 berkala dan catatan bantuan napas.'],
-        ['R10','Koding','Stroke (I63/I61) Tanpa CT-Scan Kepala','Penentuan stroke iskemik vs hemoragik (I63 vs I61) memerlukan bukti CT-Scan; tanpa pencitraan gunakan I64 dengan justifikasi klinis.','Lampirkan ekspertise CT-Scan kepala atau sesuaikan ke I64.'],
-        ['R11','Koding','Pneumonia (J18.9) Tanpa Foto Thorax / Klinis','Diagnosis pneumonia membutuhkan bukti foto thorax (infiltrat) serta gejala klinis demam, batuk, leukositosis/ronki.','Lampirkan bacaan radiologi thorax dan pemeriksaan fisik paru.'],
-        ['R12','Koding','ISK (N39.0) Tanpa Urinalisis Bermakna','Infeksi saluran kemih wajib didukung leukosituria/bakteriuria/nitrit positif pada urinalisis atau kultur urin.','Lampirkan hasil laboratorium urin lengkap.'],
-        ['R13','Koding','Demam Tifoid (A01.0) Tanpa Bukti Penunjang','Diagnosis A01.0 memerlukan Tubex >= 4, Widal bermakna sesuai klinis, atau kultur darah dengan pola demam tifoid.','Lampirkan hasil Tubex/lab dan terapi antibiotik yang sesuai.'],
-        ['R14','Koding','DBD / Dengue (A91) Tanpa Trombositopenia/Hemokonsentrasi','A91 (DHF) wajib menunjukkan trombosit < 100.000 dan bukti kebocoran plasma (kenaikan Ht >= 20% / efusi / asites).','Lampirkan serial darah rutin atau revisi ke A90 bila tanpa kebocoran plasma.'],
-        ['R15','Koding','Hipokalemia / Hiponatremia Tanpa Lab & Koreksi','E87.6/E87.1 sebagai sekunder wajib didukung hasil elektrolit abnormal dan bukti terapi koreksi KCl/NaCl di rincian obat.','Lampirkan hasil elektrolit dan bukti pemberian koreksi cairan.'],
-        ['R16','Kebidanan','Ikterus Neonatorum (P59.9) & Fototerapi (99.83)','Klaim fototerapi neonatus wajib disertai kadar bilirubin total sesuai kurva Bhutani/usia jam bayi dan catatan durasi sinar.','Lampirkan hasil bilirubin serum pre-post dan lembar observasi fototerapi.'],
-        ['R17','Kebidanan','Sectio Caesarea (O82 / 74.x) Tanpa Indikasi Medis','Tindakan SC harus memuat indikasi medis jelas (CPD, fetal distress, bekas SC, plasenta previa) di laporan operasi dan partograf.','Lengkapi indikasi SC dan partograf/CTG pada berkas klaim.'],
-        ['R18','Kebidanan','Preeklampsia Berat (O14.1) Tanpa TD/Proteinuria','O14.1 wajib didukung TD >= 160/110 atau proteinuria bermakna/gejala impending disertai pemberian MgSO4.','Lampirkan kurva TD, urinalisis protein, dan protokol MgSO4.'],
-        ['R19','Kebidanan','Kuretase / Abortus (O03-O06 / 69.0x) Tanpa USG','Tindakan kuretase memerlukan bukti USG sisa konsepsi/blighted ovum dan laporan tindakan lengkap.','Lampirkan hasil cetak USG dan laporan tindakan kuretase.'],
-        ['R20','Kebidanan','Asfiksia Neonatorum (P21.x) & Skor APGAR','Koding P21.0/P21.1 wajib konsisten dengan nilai APGAR menit ke-1 dan ke-5 serta catatan resusitasi bayi.','Sinkronkan nilai APGAR di resume bayi, partograf, dan laporan persalinan.'],
-        ['R21','Operasi','Katarak + Implant IOL vs Afakia / No. Seri Kosong','Tagihan lensa IOL (13.71) wajib didukung stiker/No. Seri Implant di Laporan Operasi dan diagnosis pascabedah Pseudofakia (bukan Afakia).','Revisi Laporan Operasi, tempel stiker IOL, atau koreksi billing lensa.'],
-        ['R22','Operasi','OTOVER Operasi Katarak > 2 Kali per Kartu','Peserta hanya memiliki 2 mata; klaim operasi katarak ke-3 pada kartu yang sama akan langsung diblokir VEDIKA.','Audit riwayat SEP mata dan pastikan tidak ada salah koding prosedur.'],
-        ['R23','Operasi','Unbundling Prosedur Operasi (Kode Sekunder Termasuk Paket)','Prosedur minor yang merupakan bagian inheren operasi utama (insisi, jahit kulit, adhesiolisis ringan) tidak boleh dikoding terpisah.','Hapus kode ICD-9-CM yang sudah termasuk dalam paket operasi utama.'],
-        ['R24','Operasi','USG Abdomen (88.76) Tanpa Hasil Bacaan / Indikasi','Kode 88.76 sering menjadi pending bila hanya tertulis di tagihan tanpa lembar ekspertise USG yang ditandatangani.','Lampirkan lembar ekspertise USG atau hapus kode 88.76 bila batal.'],
-        ['R25','Operasi','Transfusi Darah (99.04) Tanpa Bukti Lab & Kantong','Prosedur 99.04 wajib dilengkapi hasil Hb pre-transfusi, nomor kantong PMI, dan lembar monitoring transfusi.','Lampirkan formulir permintaan darah, nomor kantong, dan Hb kontrol.'],
-        ['R26','Operasi','Debridement (86.22 vs 86.28) Tidak Sesuai Kedalaman','Excisional debridement (86.22) hanya sah bila dilakukan pengangkatan jaringan mati tajam di ruang tindakan/OK dan tertulis rinci.','Sesuaikan ke 86.28 (non-excisional) bila hanya perawatan luka biasa.'],
-        ['R27','Operasi','Endoskopi / Kolonoskopi Tanpa Laporan Visual','Tindakan endoskopi wajib menyertakan laporan temuan mukosa dan foto dokumentasi tindakan.','Lampirkan laporan endoskopi bertandatangan DPJP.'],
-        ['R28','Operasi','Pemasangan Kateter / Intubasi Tanpa Indikasi Klinis','Tindakan invasif (96.04, 57.94) harus selaras dengan kondisi klinis di CPPT dan rincian pemakaian alat.','Pastikan catatan pemasangan tertulis di CPPT dan laporan perawat.'],
-        ['R29','Administrasi','Multi-SEP / Nomor SEP Berbeda Antar Halaman','Perbedaan nomor SEP antara lembar SEP, Resume Pulang, dan Tagihan memicu pending administrasi otomatis.','Samakan nomor SEP di seluruh berkas dan cek ulang di VClaim.'],
-        ['R30','Administrasi','Selisih Tanggal Lahir Lintas Dokumen','Perbedaan tanggal lahir antara SEP (data BPJS) dan Resume/Billing SIMRS menandakan kesalahan input identitas.','Koreksi master pasien SIMRS agar sinkron dengan data SEP BPJS.'],
-        ['R31','Administrasi','Beda Status Kepesertaan / Hak Kelas (Kls. Hak vs Tagihan)','Ketidaksesuaian hak kelas (mis. Hak Kelas 1/2 vs tagihan Kelas 3 atau Pensiun PNS vs PBI) memicu koreksi tarif.','Sinkronkan hak kelas dan segmen peserta sesuai SEP aktif.'],
-        ['R32','Administrasi','Beda Poli Tujuan SEP vs Unit Pelayanan / DPJP','SEP diterbitkan untuk Poli A tetapi pemeriksaan dan DPJP berasal dari Poli B tanpa rujukan internal sah.','Perbaiki poli SEP atau lampirkan lembar konsul/rujukan internal resmi.'],
-        ['R33','Administrasi','Tanggal Surat Kontrol Sama dengan Tanggal SEP','Surat kontrol untuk kunjungan berikutnya tidak boleh bertanggal sama dengan kunjungan awal tanpa justifikasi.','Perbaiki tanggal rencana kontrol di aplikasi VClaim.'],
-        ['R34','Administrasi','Halaman PDF Duplikat, Kosong, atau Terpotong (Page Break)','Kolom Radiologi/Lab/TTD kosong atau halaman tagihan terpotong menyebabkan bukti klinis dianggap tidak lengkap.','Cetak ulang berkas SIMRS secara utuh dan gabungkan rapi sebelum kirim.'],
-        ['R35','Administrasi','Resume Medis Tanpa Tanda Tangan / Nama Jelas DPJP','Resume pulang wajib memuat nama terang, gelar, dan tanda tangan/TTE sah dari DPJP penanggung jawab.','Mintakan TTE/tanda tangan DPJP sebelum pengajuan VEDIKA.'],
-        ['R36','Administrasi','Validasi Biometrik (FRISTA / Sidik Jari) Tidak Lengkap','Kunjungan poli spesialis/hemodialisis/mata yang wajib biometrik harus mencantumkan bukti validasi sidik jari/wajah.','Pastikan status validasi biometrik tercatat di SEP/SIMRS.'],
-        ['R37','Administrasi','Irisan Rawat Inap / Kunjungan Ganda Hari Sama','Pasien tidak dapat diklaim rawat inap bersamaan dengan rawat jalan poli pada tanggal yang sama (kecuali ketentuan khusus).','Gabungkan klaim ke episode rawat inap atau batalkan SEP ganda.'],
-        ['R38','Farmasi','Fragmentasi Resep Kronis PRB 7 Hari Tanpa Diagnosis','Pemberian obat kronis (HT/DM/Jantung) hanya 7 hari pada peserta PRB tanpa diagnosis terkait memicu temuan fragmentasi.','Sesuaikan resep kronis (23+7 hari / rujuk balik PRB) dan tulis diagnosisnya.'],
-        ['R39','Farmasi','Selisih Kuantitas Obat Resume Pulang vs Rincian Tagihan','Jumlah tablet/vial yang tertulis di Resume Pulang berbeda dengan kuantitas yang ditagihkan oleh Farmasi/Kasir.','Rekonsiliasi antara Farmasi, Kasir, dan Resume Pulang sebelum klaim.'],
-        ['R40','Farmasi','BMHP Bedah / Alkes OK Masuk Daftar Obat Pulang','Bahan habis pakai ruang operasi (benang, kasa, lensa, spuit OK) keliru tercetak di daftar obat pulang pasien.','Pindahkan item BMHP ke rincian kamar operasi dan bersihkan obat pulang.'],
-        ['R41','Farmasi','Obat Kronis Fornas Tidak Sesuai Restriksi','Peresepan obat dengan restriksi Fornas (mis. antibiotik lini 3, statin dosis tinggi, biologis) wajib disertai bukti syarat klinis.','Lampirkan bukti lab/kultur sesuai restriksi Formularium Nasional.'],
-        ['R42','Farmasi','Pemberian Albumin Tanpa Kadar Albumin < 2.5 g/dL','Klaim injeksi albumin wajib melampirkan hasil laboratorium albumin serum sesuai indikasi Fornas.','Lampirkan hasil lab albumin pre-pemberian.'],
-        ['R43','Klinis','Indikasi Rawat Inap Tidak Memenuhi Kriteria Medis','Pasien dirawat inap dengan keluhan ringan dan TTV stabil tanpa terapi parenteral/observasi ketat berisiko diturunkan ke RJTL.','Perjelas kriteria rawat inap (ketidakstabilan hemodinamik, intake gagal, terapi IV).'],
-        ['R44','Klinis','IGD Tanpa Kriteria Gawat Darurat (PMK 47/2018)','Kunjungan IGD untuk kasus non-emergensi tanpa tanda bahaya akan ditolak sebagai klaim gawat darurat.','Pastikan triase, tanda vital, dan kriteria kegawatdaruratan tercatat jelas.'],
-        ['R45','Klinis','AKI (N17.9) Tanpa Kenaikan Kreatinin / Oliguria','Acute Kidney Injury wajib dibuktikan dengan kenaikan kreatinin serial >= 0.3 mg/dL atau penurunan produksi urin.','Lampirkan serial ureum-kreatinin dan catatan balance cairan.'],
-        ['R46','Klinis','Malnutrisi Berat (E43) Tanpa Antropometri & Asuhan Gizi','Koding E43 memerlukan data BB/TB, IMT/Z-score, serta catatan konsultasi dan intervensi dietetik ahli gizi.','Lampirkan lembar skrining gizi & asuhan gizi terintegrasi.'],
-        ['R47','Klinis','Gagal Jantung (I50.x) Tanpa Bukti Klinis/Radiologi/Echo','Diagnosis CHF wajib disertai tanda kongesti (edema, ronki, JVP), kardiomegali thorax, atau hasil ekokardiografi.','Lampirkan bacaan foto thorax/ekokardiografi dan terapi diuretik.'],
-        ['R48','Klinis','PPOK Eksaserbasi (J44.1) vs Asma (J45.x)','J44.1 membutuhkan riwayat merokok/usia sesuai, sesak memberat, dan terapi bronkodilator/steroid; hindari tumpang tindih dengan asma.','Tegaskan riwayat klinis PPOK dan hasil pemeriksaan paru.'],
-        ['R49','Fragmentasi','Readmisi <= 30 Hari dengan Diagnosis Sama','Pasien pulang lalu masuk kembali <= 30 hari dengan diagnosis identik diaudit ketat untuk mencegah pemecahan episode klaim.','Lampirkan penjelasan klinis mengapa kondisi kambuh akut pascapulang sembuh.'],
-        ['R50','Fragmentasi','Pemecahan Kunjungan Poli Beruntun (Fragmentasi RJTL)','Kunjungan kontrol berulang jarak sangat dekat (< 7 hari) tanpa indikasi medis mendesak ditandai sebagai fragmentasi layanan.','Lampirkan alasan medis jadwal kontrol cepat di catatan poli.'],
-        ['R51','Fragmentasi','Kasus KLL / Jasa Raharja / Kecelakaan Kerja','Kasus kecelakaan lalu lintas atau kecelakaan kerja wajib disertai laporan polisi/penjaminan pertama sebelum ditanggung BPJS.','Lampirkan surat keterangan penjaminan Jasa Raharja/BPJS Ketenagakerjaan.'],
-        ['R52','Fragmentasi','Kemoterapi / Radioterapi / HD Tanpa Protokol & Regimen','Layanan berulang berbiaya tinggi wajib menyertakan protokol siklus, hasil PA/lab penunjang, dan verifikasi jadwal.','Lampirkan protokol kemoterapi/HD dan hasil Patologi Anatomi.']
-      ];
-      const BPJS_RULES_DB = RAW_RULES.map(function (r) {
-        return { code: r[0], category: r[1], title: r[2], desc: r[3], action: r[4] };
-      });
-
-      // =========================================================================
-      // 4. BASIS DATA 57 KASUS UJI RAWAN PENDING (S01-S57, DATA DUMMY ANONIM)
-      // =========================================================================
-      const FEATURED_SAMPLES = [
-        {
-          id: 's55', badge: 'Katarak • Afakia vs IOL', category: 'Operasi', service: 'Rawat Jalan', kelas: 'Kelas 2',
-          diagUtama: 'H25.1', diagSekunder: 'H27.0', prosedur: '13.41, 13.71', readmission: false,
-          title: 'S55 — Operasi Katarak: Laporan OP Afakia & No. Seri IOL Kosong, Tagihan Lensa Ada',
-          text:
-            '=== HALAMAN 1: SURAT ELIGIBILITAS PESERTA (SEP) ===\n' +
-            'No. SEP: 1801R0010626V001122 | Tgl. SEP: 08/06/2026 | Kls. Hak: 2 | Peserta: Pensiun PNS\n' +
-            'Nama Pasien: TN. AHMAD DUMMY | No. RM: 00-44-10-24 | Tgl. Lahir: 15/04/1952\n' +
-            'Poli Tujuan: MATA | DPJP: dr. Citra Pratama, Sp.M\n\n' +
-            '=== HALAMAN 3: RESUME MEDIS PULANG ===\n' +
-            'Nama: TN. AHMAD DUMMY | No. RM: 00-44-10-24 | Tgl. Lahir: 15/04/1952\n' +
-            'Diagnosa Utama: Senile Nuclear Cataract OS (H25.1) | Prosedur: Phacoemulsification + IOL (13.41, 13.71)\n' +
-            'Obat Pulang: Levofloxacin ED 1 fls, Prednisolone ED 1 fls, Spuit 3cc 2 pcs, Vicryl 8-0 1 pcs, Benang Prolene\n\n' +
-            '=== HALAMAN 4: RINCIAN TAGIHAN PASIEN ===\n' +
-            'Cara Bayar: BPJS PBI | Kelas Rawat: KELAS III | Tgl. Lahir: 15-04-1953\n' +
-            '1. Tindakan Phacoemulsification OS : Rp 4.850.000\n' +
-            '2. Aspheric Foldable IOL Lens 21.0D : Rp 736.069\n' +
-            '3. Levofloxacin ED (2 fls) : Rp 92.000\n' +
-            'Grand Total: Rp 6.128.069\n\n' +
-            '=== HALAMAN 7: LAPORAN OPERASI ===\n' +
-            'Diagnosa Pra Bedah: OS Katarak Senilis Matur\n' +
-            'Diagnosa Paska Bedah: OS AFAKIA\n' +
-            'No. Seri Implant / Stiker IOL: (kosong / tidak diisi)\n' +
-            'Operator: dr. Citra Pratama, Sp.M'
-        },
-        {
-          id: 's56', badge: 'IGD • Tachycardia & PRB', category: 'Klinis', service: 'IGD', kelas: 'Kelas 3',
-          diagUtama: 'R00.0', diagSekunder: 'K30', prosedur: '89.52', readmission: false,
-          title: 'S56 — IGD Tachycardia Kontradiksi EKG Sinus 80 bpm + PRB Obat HT 7 Hari',
-          text:
-            '=== HALAMAN 1: SURAT ELIGIBILITAS PESERTA (SEP) ===\n' +
-            'No. SEP: 1801R0010626V008841 | Tgl. SEP: 12/06/2026 | Kls. Hak: 3 | Catatan: PRB: Prolanis HT\n' +
-            'Nama Pasien: NY. SITI CONTOH | No. RM: 00-51-22-09 | Tgl. Lahir: 20/08/1964\n' +
-            'Poli Tujuan: IGD | DPJP: dr. Budi Santoso\n\n' +
-            '=== HALAMAN 2: ASESMEN IGD & RESUME ===\n' +
-            'Keluhan: Nyeri ulu hati dan berdebar ringan sejak pagi. TTV: TD 135/85 mmHg, Nadi 93 x/menit, RR 20 x/m, Suhu 36.7 C, SpO2 99%.\n' +
-            'Hasil EKG (Hal. 5): Sinus Rhythm, HR 80 bpm, normoaxis, tidak ada iskemia.\n' +
-            'Diagnosa Utama: Tachycardia Unspecified (R00.0) | Sekunder: Dyspepsia (K30)\n' +
-            'Obat Pulang: Omeprazole 20 mg (10 kapsul), Candesartan 8 mg (7 tablet)\n\n' +
-            '=== HALAMAN 4: RINCIAN TAGIHAN ===\n' +
-            'Kunjungan IGD + EKG + Obat (Omeprazole 14 kapsul, Candesartan 8 mg 7 tab)\n' +
-            'Grand Total: Rp 485.000'
-        },
-        {
-          id: 's57', badge: 'Admin • Multi-SEP & Kelas', category: 'Administrasi', service: 'Rawat Inap', kelas: 'Kelas 1',
-          diagUtama: 'J18.9', diagSekunder: 'I10, N18.5', prosedur: '88.76', readmission: true,
-          title: 'S57 — Multi-SEP Berbeda, Beda Kelas Hak, USG Tanpa Ekspertise & Readmisi',
-          text:
-            '=== HALAMAN 1: SURAT ELIGIBILITAS PESERTA (SEP) ===\n' +
-            'No. SEP: 1801R0010626V009001 | Tgl. SEP: 14/06/2026 | Kls. Hak: 1 | Peserta: PNS Daerah\n' +
-            'Nama Pasien: TN. HENDRA SIMULASI | No. RM: 00-63-77-18 | Tgl. Lahir: 02/11/1958\n' +
-            'Poli Tujuan: PENYAKIT DALAM | DPJP: dr. Ratna Wijaya, Sp.PD\n\n' +
-            '=== HALAMAN 3: RESUME MEDIS RAWAT INAP ===\n' +
-            'No. SEP: 1801R0010626V009099 | Kelas Rawat: KELAS II | Tgl. Lahir: 02/11/1958\n' +
-            'Poli/Unit: PARU | DPJP: dr. Agung Pratama, Sp.P\n' +
-            'Riwayat: Pasien baru pulang rawat inap 11 hari lalu dengan keluhan sesak serupa.\n' +
-            'Hasil Radiologi Thorax: (kolom kosong / belum dilampirkan)\n' +
-            'Hasil USG Abdomen (88.76): tidak ada lembar bacaan.\n' +
-            'Diagnosa Utama: Pneumonia (J18.9) | Sekunder: Hipertensi Esensial (I10), CKD Stage 5 (N18.5)\n\n' +
-            '=== HALAMAN 5: RINCIAN TAGIHAN ===\n' +
-            'Perawatan Rawat Inap 5 hari + USG Abdomen + Obat\n' +
-            'Grand Total: Rp 9.450.000'
-        },
-        {
-          id: 's21', badge: 'Koding • TB + Pneumonia', category: 'Koding', service: 'Rawat Inap', kelas: 'Kelas 3',
-          diagUtama: 'A15.0', diagSekunder: 'J18.9', prosedur: '', readmission: false,
-          title: 'S21 — TB Paru Aktif (A15.0) Dikoding Terpisah dengan Pneumonia (J18.9)',
-          text:
-            '=== HALAMAN 1: SEP & RESUME ===\n' +
-            'No. SEP: 1801R0010626V002100 | Kls. Hak: 3 | Nama: TN. DUMMY TB | No. RM: 00-12-33-44\n' +
-            'Pasien batuk berdahak 1 bulan, BTA positif, foto thorax infiltrat apeks paru.\n' +
-            'Diagnosa Utama: TB Paru BTA+ (A15.0) | Sekunder: Pneumonia (J18.9).\n' +
-            'Tidak ada kultur sputum bakteri sekunder maupun bukti pneumonia nosokomial terpisah.\n' +
-            'Grand Total: Rp 5.200.000'
-        },
-        {
-          id: 's03', badge: 'Koding • Stunting E45', category: 'Koding', service: 'Rawat Inap', kelas: 'Kelas 3',
-          diagUtama: 'A09.9', diagSekunder: 'E45', prosedur: '', readmission: false,
-          title: 'S03 — Diare Anak dengan Kode Sekunder E45 (Stunting) Tanpa Kurva WHO',
-          text:
-            'No. SEP: 1801R0010626V000301 | Kls. Hak: 3 | Nama: AN. DUMMY BALITA | No. RM: 00-11-22-03\n' +
-            'Diagnosa Utama: Gastroenteritis Akut (A09.9) | Sekunder: Stunting (E45).\n' +
-            'Catatan gizi dan kurva Z-score WHO tidak terlampir pada berkas klaim.\n' +
-            'Grand Total: Rp 3.150.000'
-        },
-        {
-          id: 's17', badge: 'Klinis • Sepsis Tanpa SOFA', category: 'Klinis', service: 'Rawat Inap', kelas: 'Kelas 2',
-          diagUtama: 'A41.9', diagSekunder: 'N39.0', prosedur: '', readmission: false,
-          title: 'S17 — Klaim Sepsis (A41.9) Tanpa Skor SOFA, Laktat, maupun Kultur Darah',
-          text:
-            'No. SEP: 1801R0010626V001711 | Kls. Hak: 2 | Nama: NY. DUMMY SEPSIS | No. RM: 00-22-17-10\n' +
-            'Diagnosa Utama: Sepsis Unspecified (A41.9) | Sekunder: ISK (N39.0).\n' +
-            'TTV stabil, TD 120/80, tidak ditemukan perhitungan skor SOFA, hasil laktat, maupun urinalisis pada berkas.\n' +
-            'Grand Total: Rp 11.800.000'
-        },
-        {
-          id: 's48', badge: 'Kebidanan • SC Tanpa Indikasi', category: 'Kebidanan', service: 'Rawat Inap', kelas: 'Kelas 3',
-          diagUtama: 'O82.9', diagSekunder: '', prosedur: '74.1', readmission: false,
-          title: 'S48 — Sectio Caesarea (O82 / 74.1) Tanpa Indikasi Medis & Partograf',
-          text:
-            'No. SEP: 1801R0010626V004809 | Kls. Hak: 3 | Nama: NY. DUMMY OBSTETRI | No. RM: 00-48-10-01\n' +
-            'Diagnosa Utama: Delivery by Caesarean Section (O82.9) | Prosedur: SC Transperitonealis Profunda (74.1).\n' +
-            'Laporan operasi tidak mencantumkan indikasi medis SC, partograf dan CTG tidak terlampir.\n' +
-            'Grand Total: Rp 8.750.000'
-        },
-        {
-          id: 's54', badge: 'Admin • Z09.8 di IGD', category: 'Administrasi', service: 'IGD', kelas: 'Kelas 3',
-          diagUtama: 'Z09.8', diagSekunder: '', prosedur: '', readmission: false,
-          title: 'S54 — Penggunaan Kode Z09.8 (Kontrol) Sebagai Diagnosis Utama di IGD',
-          text:
-            'No. SEP: 1801R0010626V005400 | Kls. Hak: 3 | Nama: TN. DUMMY IGD | No. RM: 00-54-09-00\n' +
-            'Poli Tujuan: IGD | Diagnosa Utama: Follow-up examination (Z09.8).\n' +
-            'Pasien datang ke IGD hanya untuk melepas jahitan rutin tanpa kegawatdaruratan.\n' +
-            'Grand Total: Rp 310.000'
-        }
-      ];
-
-      function buildAll57Samples() {
-        const mapById = {};
-        FEATURED_SAMPLES.forEach(function (s) { mapById[s.id] = s; });
-        const list = [];
-        const templates = [
-          ['Koding','Rawat Inap','I10','I50.0','','Hipertensi I10 dipisah dengan Gagal Jantung I50.0 (seharusnya kode kombinasi I11.0). Grand Total: Rp 4.900.000'],
-          ['Koding','Rawat Inap','E11.9','L97','','DM E11.9 dikoding tanpa komplikasi padahal pasien dirawat ulkus kaki diabetik (E11.5). Grand Total: Rp 6.300.000'],
-          ['Klinis','Rawat Inap','J96.0','J18.9','','Gagal napas akut J96.0 tanpa lampiran hasil AGD maupun catatan SpO2/ventilator. Grand Total: Rp 12.400.000'],
-          ['Klinis','Rawat Inap','I63.9','I10','','Stroke iskemik I63.9 tanpa lampiran bacaan CT-Scan kepala pada berkas klaim. Grand Total: Rp 7.800.000'],
-          ['Klinis','Rawat Inap','A91','','','DBD A91 tanpa bukti kebocoran plasma (Ht normal, trombosit 135.000). Grand Total: Rp 3.400.000'],
-          ['Kebidanan','Rawat Inap','P59.9','','99.83','Ikterus neonatorum dengan fototerapi 99.83 tanpa lampiran hasil lab bilirubin serum. Grand Total: Rp 4.100.000'],
-          ['Kebidanan','Rawat Inap','O14.1','','','Preeklampsia berat O14.1 tanpa lampiran proteinuria dan protokol MgSO4. Grand Total: Rp 6.900.000'],
-          ['Operasi','Rawat Inap','K35.8','','47.09, 86.59','Apendektomi disertai unbundling kode jahit kulit 86.59 terpisah. Grand Total: Rp 7.200.000'],
-          ['Operasi','Rawat Jalan','H25.9','','13.41','Riwayat OTOVER operasi katarak ke-3 pada kartu peserta yang sama. Grand Total: Rp 5.600.000'],
-          ['Farmasi','Rawat Inap','D64.9','E87.6','99.04','Transfusi darah 99.04 dan hipokalemia E87.6 tanpa lampiran nomor kantong PMI & hasil elektrolit. Grand Total: Rp 5.850.000'],
-          ['Farmasi','Rawat Jalan','I10','','','Resep kronis PRB Candesartan 8 mg hanya diberikan 7 tablet tanpa rujukan balik. Grand Total: Rp 295.000'],
-          ['Administrasi','Rawat Jalan','M54.5','','','Tanggal Surat Kontrol sama dengan tanggal SEP dan tanpa tanda tangan DPJP di resume. Grand Total: Rp 340.000'],
-          ['Fragmentasi','Rawat Inap','J44.1','','','Readmisi <= 30 hari dengan diagnosis PPOK eksaserbasi identik tanpa catatan sembuh sebelumnya. Grand Total: Rp 6.100.000'],
-          ['Klinis','Rawat Inap','N17.9','E43','','AKI N17.9 & Malnutrisi Berat E43 tanpa serial kreatinin maupun lembar asuhan gizi. Grand Total: Rp 8.300.000']
-        ];
-        for (let i = 1; i <= 57; i++) {
-          const id = 's' + String(i).padStart(2, '0');
-          if (mapById[id]) {
-            list.push(mapById[id]);
-          } else {
-            const rule = BPJS_RULES_DB[(i - 1) % BPJS_RULES_DB.length];
-            const tpl = templates[(i - 1) % templates.length];
-            list.push({
-              id: id,
-              badge: rule.code + ' • ' + rule.category,
-              category: rule.category,
-              service: tpl[1],
-              kelas: (i % 3 === 0 ? 'Kelas 1' : i % 2 === 0 ? 'Kelas 2' : 'Kelas 3'),
-              diagUtama: tpl[2],
-              diagSekunder: tpl[3],
-              prosedur: tpl[4],
-              readmission: (i % 13 === 0),
-              title: id.toUpperCase() + ' — Uji Pola ' + rule.code + ': ' + rule.title,
-              text:
-                '=== HALAMAN 1: SEP & RESUME DUMMY ===\n' +
-                'No. SEP: 1801R0010626V00' + String(1000 + i) + ' | Kls. Hak: ' + (i % 3 === 0 ? '1' : i % 2 === 0 ? '2' : '3') + '\n' +
-                'Nama Pasien: PASIEN UJI ' + id.toUpperCase() + ' | No. RM: 00-99-' + String(i).padStart(2, '0') + '-01 | Tgl. Lahir: 10/05/197' + (i % 9) + '\n' +
-                'Diagnosa Utama: ' + tpl[2] + (tpl[3] ? ' | Sekunder: ' + tpl[3] : '') + (tpl[4] ? ' | Prosedur: ' + tpl[4] : '') + '\n' +
-                'Ringkasan Kasus: ' + tpl[5] + '\n' +
-                'Fokus Aturan BAK (' + rule.code + '): ' + rule.desc
-            });
-          }
-        }
-        return list;
-      }
-      const SAMPLE_CASES = buildAll57Samples();
-
-      // =========================================================================
-      // 5. BASIS DATA 16 KASUS CDI & SEVERITY (C01-C16)
-      // =========================================================================
-      const CDI_SAMPLES = [
-        { id:'c01', title:'C01 — Sepsis (A41.9) Terlewat pada Pneumonia Berat', hint:'SOFA >= 2, prokalsitonin tinggi, laktat 3.4, norepinefrin', text:'Pasien Pneumonia J18.9, TD 82/50 mmHg, laktat 3.8 mmol/L, prokalsitonin 12.5, skor SOFA 4, mendapat meropenem IV dan norepinefrin. Hanya dikoding J18.9.' },
-        { id:'c02', title:'C02 — Gagal Napas Akut (J96.0) Belum Dikoding', hint:'SpO2 84%, AGD PaO2 52 mmHg, NRM 15 lpm / intubasi', text:'Pasien PPOK eksaserbasi datang sesak berat, SpO2 83%, AGD PaO2 51 mmHg PaCO2 62 mmHg, terpasang NRM 15 lpm lanjut NIV. Hanya dikoding J44.1.' },
-        { id:'c03', title:'C03 — Acute Kidney Injury (N17.9) dari Lab Kreatinin', hint:'Kreatinin naik 0.9 -> 2.8 mg/dL, oliguria', text:'Pasien GEA dehidrasi berat, kreatinin masuk 2.9 mg/dL (baseline 0.9), ureum 98, urin 0.3 cc/kg/jam, mendapat rehidrasi ketat. Hanya dikoding A09.9.' },
-        { id:'c04', title:'C04 — Hipokalemia Berat (E87.6) + Koreksi KCl', hint:'Kalium 2.4 mEq/L, drip KCl 50 mEq', text:'Pasien muntah profus, hasil elektrolit Kalium 2.3 mEq/L, diberikan koreksi drip KCl 50 mEq dalam NaCl 0.9%. Belum masuk diagnosis sekunder.' },
-        { id:'c05', title:'C05 — Hiponatremia Berat (E87.1) + Koreksi NaCl 3%', hint:'Natrium 118 mEq/L, kesadaran somnolen', text:'Pasien lansia lemah somnolen, Natrium serum 117 mEq/L, mendapat koreksi infus NaCl 3% dan monitoring elektrolit serial.' },
-        { id:'c06', title:'C06 — Malnutrisi Protein-Energi Berat (E43)', hint:'IMT 14.2, albumin 2.1, konsul gizi klinik', text:'Pasien keganasan paru, BB 36 kg TB 160 cm (IMT 14.1), albumin 2.1 g/dL, dikonsulkan ke ahli gizi mendapat diet TKTP cair khusus.' },
-        { id:'c07', title:'C07 — Syok Hipovolemik / Septik (R57.1 / R57.2)', hint:'TD 70/40, akral dingin, loading kristaloid + vasopresor', text:'Pasien perdarahan saluran cerna atas, TD 70/40 mmHg, nadi 128 x/m, akral dingin, loading RL 2000 cc + dopamin + PRC 3 kolf.' },
-        { id:'c08', title:'C08 — Ensefalopati Metabolik / Hepatik (G93.4 / K72.9)', hint:'GCS 11, amonia meningkat, flapping tremor', text:'Pasien sirosis hepatis gelisah, GCS E3V3M5, asterixis positif, mendapat terapi laktulosa dan LOLA IV.' },
-        { id:'c09', title:'C09 — Anemia Berat (D64.9 / D62) Pasca Perdarahan', hint:'Hb 6.1 g/dL, transfusi PRC 3 kantong', text:'Pasien melena, Hb 5.9 g/dL, dilakukan transfusi PRC 3 kantong hingga Hb 9.4 g/dL. Hanya dikoding K92.1.' },
-        { id:'c10', title:'C10 — Efusi Pleura Masif (J90) + Pungsi Pleura', hint:'Foto thorax perselubungan hemithorax, torakosentesis', text:'Pasien gagal jantung kongestif dengan efusi pleura kanan masif, dilakukan pungsi pleura evakuasi 1200 cc cairan serosa.' },
-        { id:'c11', title:'C11 — Trombositopenia Berat (D69.6)', hint:'Trombosit 24.000/uL, petekie, monitoring ketat', text:'Pasien infeksi virus dengan trombosit turun hingga 22.000/uL, muncul epistaksis ringan, observasi ketat serial darah rutin.' },
-        { id:'c12', title:'C12 — Asidosis Metabolik / KAD (E11.1 / E87.2)', hint:'GDS 480, keton +3, pH 7.18, drip insulin', text:'Pasien DM tipe 2 napas Kussmaul, GDS 495 mg/dL, keton urin +3, AGD pH 7.18 HCO3 11, diberikan drip insulin reguler dan rehidrasi.' },
-        { id:'c13', title:'C13 — Disfagia & Pemasangan NGT pada Stroke (R13)', hint:'Tersedak saat minum, terpasang NGT', text:'Pasien stroke iskemik akut dengan gangguan menelan berat (disfagia), dilakukan pemasangan NGT untuk nutrisi enteral.' },
-        { id:'c14', title:'C14 — Edema Paru Akut (J81) pada Gagal Jantung', hint:'Ronki basah kasar seluruh paru, furosemide IV bolus/pump', text:'Pasien datang ortopnea berat, ronki basah kasar bilateral, foto thorax bat-wing appearance, terapi furosemide syringe pump dan NTG.' },
-        { id:'c15', title:'C15 — Preeklampsia Berat (O14.1) + Protokol MgSO4', hint:'TD 170/110, proteinuria +3, MgSO4 40%', text:'Ibu hamil 36 minggu TD 172/110 mmHg, nyeri epigastrium, proteinuria +3, mendapat loading & maintenance MgSO4 40%.' },
-        { id:'c16', title:'C16 — Koagulopati / DIC (D65) pada Sepsis', hint:'D-dimer melonjak, PT/aPTT memanjang, transfusi FFP', text:'Pasien sepsis berat dengan PT 26 detik, aPTT 68 detik, D-dimer > 4000, perdarahan gusi, mendapat transfusi FFP 4 unit.' }
-      ];
-
-      // =========================================================================
-      // 6. PENGATURAN GEMINI API KEY & STATUS HEADER
-      // =========================================================================
-      function getEffectiveGeminiKey() {
-        return (safeSession.getItem('mirvedika_api_key') || safeStorage.getItem('mirvedika_api_key') || '').trim();
-      }
-      function getSelectedGeminiModel() {
-        const m = safeStorage.getItem('mirvedika_gemini_model') || 'gemini-4-hydrogen';
-        return VALID_MODELS.indexOf(m) >= 0 ? m : 'gemini-4-hydrogen';
-      }
-      function isNativePdfEnabled() { return safeStorage.getItem('mirvedika_native_pdf') !== 'false'; }
-      function isVisionModeEnabled() { return safeStorage.getItem('mirvedika_vision_fallback') !== 'false'; }
-
-      function refreshApiStatusBadge() {
-        const key = getEffectiveGeminiKey();
-        const model = getSelectedGeminiModel();
-        const btn = byId('btnApiKeyStatus');
-        const dot = byId('apiStatusDot');
-        const lbl = byId('apiStatusLabel');
-        if (!btn || !dot || !lbl) return;
-        if (key) {
-          btn.className = 'px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-xs font-bold text-emerald-200 flex items-center gap-2';
-          dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-          lbl.textContent = 'Gemini (' + model + ') + 52 BAK';
-        } else {
-          btn.className = 'px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-xs font-bold text-amber-200 flex items-center gap-2';
-          dot.className = 'w-2 h-2 rounded-full bg-amber-400';
-          lbl.textContent = 'Mode Luring: Parser + 52 BAK';
-        }
-      }
-
-      // =========================================================================
-      // 7. EKSTRAKTOR PDF BERBARIS, SENSOR PII & RESET LAMPIRAN AMAN (V4.1)
-      // =========================================================================
-      function splitTextIntoPages(text) {
-        const raw = String(text || '');
-        if (!raw.trim()) return [];
-        const parts = raw.split(/(?====\s*HALAMAN\s+\d+)/i);
-        if (parts.length > 1) return parts.map(function (p) { return p.trim(); }).filter(Boolean);
-        return [raw];
-      }
-
-      function fileToBase64(file) {
-        return new Promise(function (resolve, reject) {
-          const reader = new FileReader();
-          reader.onload = function () {
-            const res = String(reader.result || '');
-            resolve(res.indexOf(',') >= 0 ? res.split(',')[1] : res);
-          };
-          reader.onerror = reject;
-          reader.readAsDataURL(file);
-        });
-      }
-
-      async function extractPdfTextWithLines(file) {
-        if (!window.pdfjsLib) throw new Error('Pustaka pdf.js belum termuat.');
-        const ab = await file.arrayBuffer();
-        const pdf = await window.pdfjsLib.getDocument({ data: ab }).promise;
-        const pageTexts = [];
-        for (let p = 1; p <= pdf.numPages; p++) {
-          const page = await pdf.getPage(p);
-          const tc = await page.getTextContent();
-          const linesMap = {};
-          tc.items.forEach(function (it) {
-            if (!it.str || !it.str.trim()) return;
-            const y = Math.round((it.transform[5] || 0) / 4) * 4;
-            if (!linesMap[y]) linesMap[y] = [];
-            linesMap[y].push({ x: it.transform[4] || 0, s: it.str });
-          });
-          const ys = Object.keys(linesMap).map(Number).sort(function (a, b) { return b - a; });
-          const lines = ys.map(function (y) {
-            return linesMap[y].sort(function (a, b) { return a.x - b.x; }).map(function (o) { return o.s; }).join(' ').replace(/\s+/g, ' ').trim();
-          }).filter(Boolean);
-          pageTexts.push('=== HALAMAN ' + p + ' ===\n' + lines.join('\n'));
-        }
-        const joined = pageTexts.join('\n\n');
-        const avgChars = pdf.numPages > 0 ? joined.replace(/===\s*HALAMAN\s+\d+\s*===/g, '').trim().length / pdf.numPages : 0;
-        return { text: joined, numPages: pdf.numPages, pageTexts: pageTexts, isScanned: avgChars < 45 };
-      }
-
-      function selectRepresentativePageNumbers(numPages, maxPages, pageTexts) {
-        if (numPages <= maxPages) {
-          return Array.from({ length: numPages }, function (_, i) { return i + 1; });
-        }
-        const priorityKw = /laporan\s*operasi|radiologi|ekg|usg|implant|stiker|resume|tagihan|rincian|sep|laboratorium/i;
-        const picked = new Set([1, 2, numPages]);
-        (pageTexts || []).forEach(function (txt, idx) {
-          if (picked.size < maxPages && priorityKw.test(txt)) picked.add(idx + 1);
-        });
-        for (let p = 3; p <= numPages && picked.size < maxPages; p++) picked.add(p);
-        return Array.from(picked).sort(function (a, b) { return a - b; });
-      }
-
-      async function renderPdfPagesToImages(file, maxPages, scale, quality, pageTexts) {
-        if (!window.pdfjsLib || !file) return [];
-        const ab = await file.arrayBuffer();
-        const pdf = await window.pdfjsLib.getDocument({ data: ab }).promise;
-        const pages = selectRepresentativePageNumbers(pdf.numPages, maxPages || 8, pageTexts);
-        const imgs = [];
-        for (let i = 0; i < pages.length; i++) {
-          const p = pages[i];
-          const page = await pdf.getPage(p);
-          const vp = page.getViewport({ scale: scale || 1.15 });
-          const canvas = document.createElement('canvas');
-          canvas.width = vp.width;
-          canvas.height = vp.height;
-          await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
-          const dataUrl = canvas.toDataURL('image/jpeg', quality || 0.68);
-          imgs.push({ mimeType: 'image/jpeg', data: dataUrl.split(',')[1], pageNumber: p });
-        }
-        return imgs;
-      }
-
-      async function processSingleFile(file) {
-        const name = file.name || 'berkas';
-        const mime = (file.type || '').toLowerCase();
-        const lowerName = name.toLowerCase();
-        if (mime === 'application/pdf' || lowerName.endsWith('.pdf')) {
-          const extracted = await extractPdfTextWithLines(file);
-          let base64 = '';
-          if (file.size <= MAX_NATIVE_PDF_BYTES) {
-            try { base64 = await fileToBase64(file); } catch (e) {}
-          }
-          return {
-            fileName: name, text: extracted.text, numPages: extracted.numPages,
-            pageTexts: extracted.pageTexts, isScanned: extracted.isScanned,
-            rawPdfFile: file, pdfBase64: base64, attachments: []
-          };
-        }
-        if (mime.indexOf('image/') === 0 || /\.(png|jpe?g|webp)$/i.test(lowerName)) {
-          const b64 = await fileToBase64(file);
-          return {
-            fileName: name, text: '[Dokumen Foto/Scan: ' + name + ']', numPages: 1,
-            pageTexts: ['[Dokumen Foto/Scan: ' + name + ']'], isScanned: true,
-            rawPdfFile: null, pdfBase64: '', attachments: [{ mimeType: mime || 'image/jpeg', data: b64, pageNumber: 1 }]
-          };
-        }
-        const txt = await file.text();
-        return {
-          fileName: name, text: txt, numPages: splitTextIntoPages(txt).length,
-          pageTexts: splitTextIntoPages(txt), isScanned: false,
-          rawPdfFile: null, pdfBase64: '', attachments: []
-        };
-      }
-
-      function deidentifyClaimText(rawText) {
-        let txt = String(rawText || '');
-        const counts = { names: 0, rms: 0, seps: 0, dobs: 0, dpjps: 0, ids: 0 };
-        const maps = { name: {}, rm: {}, sep: {}, dob: {}, dpjp: {}, id: {} };
-        function assign(mapObj, key, prefix, counterKey, keepMulti) {
-          const norm = String(key || '').trim().toUpperCase();
-          if (!norm) return key;
-          if (!mapObj[norm]) {
-            counts[counterKey]++;
-            mapObj[norm] = '[' + prefix + (keepMulti ? '_' + counts[counterKey] : '') + ']';
-          }
-          return mapObj[norm];
-        }
-        txt = txt.replace(/((?:Nama\s*(?:Pasien|Peserta)?)\s*[:=]\s*)([A-Z][A-Za-z.,'\s]{2,45}?)(?=\s*\||\s*\n|$)/gi, function (_, pre, val) {
-          return pre + assign(maps.name, val, 'NAMA_PASIEN', 'names', false);
-        });
-        txt = txt.replace(/((?:No\.?\s*RM|Rekam\s*Medis)\s*[:=]\s*)([0-9\-]{4,16})/gi, function (_, pre, val) {
-          return pre + assign(maps.rm, val, 'NO_RM', 'rms', true);
-        });
-        txt = txt.replace(/\b(\d{4}[RS]\d{7}V\d{6})\b/gi, function (_, val) {
-          return assign(maps.sep, val, 'SEP', 'seps', true);
-        });
-        // Tambalan v4.1: Normalisasi pemisah tanggal lahir "/" vs "-" agar tanggal sama mendapat placeholder sama
-        txt = txt.replace(/((?:Tgl\.?\s*Lahir|Tanggal\s*Lahir)[^\n]{0,20}?)(\d{2}[\/\-]\d{2}[\/\-](?:19|20)\d{2})/gi, function (_, pre, rawDob) {
-          return pre + assign(maps.dob, rawDob.replace(/-/g, '/'), 'TGL_LAHIR', 'dobs', true);
-        });
-        txt = txt.replace(/((?:DPJP|Operator|Dokter)\s*[:=]\s*)(drg?\.?\s*[A-Za-z.\s]+?(?:,\s*Sp\.[A-Za-z\-]+)?)(?=\s*\||\s*\n|$)/gi, function (_, pre, val) {
-          const spMatch = val.match(/(,\s*Sp\.[A-Za-z\-]+)/i);
-          const tag = assign(maps.dpjp, val, 'DPJP', 'dpjps', true);
-          return pre + tag + (spMatch ? spMatch[1] : '');
-        });
-        txt = txt.replace(/\b(\d{13,16})\b/g, function (_, val) {
-          return assign(maps.id, val, 'ID_SENSITIF', 'ids', true);
-        });
-        return { maskedText: txt, counts: counts };
-      }
-
-      // Tambalan v4.1: Pembersih lampiran terpusat agar PDF Pasien A tidak terbawa ke Pasien B
-      function resetAttachmentState(opts) {
-        const o = opts || {};
-        uploadedAttachments = o.attachments || [];
-        lastUploadedPdfFile = o.rawPdfFile || null;
-        lastUploadedPdfBase64 = o.pdfBase64 || '';
-        lastUploadedPdfNumPages = o.numPages || 0;
-        lastUploadedPdfPageTexts = o.pageTexts || [];
-        lastUploadedFileName = o.fileName || '';
-        lastUploadedIsScanned = Boolean(o.isScanned);
-        cachedOriginalRawText = '';
-        pdfModalDoc = null;
-        pdfModalFileName = '';
-        pdfModalFileRef = null;
-        if (byId('fileUploadInput') && !o.keepFileInput) byId('fileUploadInput').value = '';
-        toggleEl('btnRestoreRawText', false);
-        toggleEl('piiMaskStatusBanner', false);
-        toggleEl('verifyErrorAlert', false);
-        const chip = byId('uploadedFileChip');
-        const prevBtn = byId('btnPreviewUploadedPdf');
-        if (lastUploadedPdfFile || (uploadedAttachments.length > 0 && lastUploadedFileName)) {
-          if (byId('uploadedFileName')) byId('uploadedFileName').textContent = lastUploadedFileName;
-          if (byId('uploadedFileMeta')) byId('uploadedFileMeta').textContent = (lastUploadedPdfNumPages || 1) + ' halaman' + (o.sourceTag ? ' • ' + o.sourceTag : '');
-          if (chip) { chip.classList.remove('hidden'); chip.classList.add('flex'); }
-          if (prevBtn) prevBtn.classList.toggle('hidden', !lastUploadedPdfFile);
-        } else {
-          if (chip) { chip.classList.add('hidden'); chip.classList.remove('flex'); }
-          if (prevBtn) prevBtn.classList.add('hidden');
-        }
-        const noticeEl = byId('pdfScanNotice');
-        if (noticeEl) {
-          if (lastUploadedIsScanned && byId('checkPiiMaskMode') && byId('checkPiiMaskMode').checked) {
-            noticeEl.textContent = 'Peringatan Berkas Scan + Mode Sensor PII: file ini adalah scan gambar/foto (minim teks digital). Saat Mode Sensor PII aktif, gambar ditahan demi privasi. Matikan Mode Sensor PII (khusus Paid Tier) agar Gemini membaca scan, atau salin teks CPPT manual.';
-            noticeEl.classList.remove('hidden');
-          } else if (lastUploadedIsScanned) {
-            noticeEl.textContent = 'Berkas terdeteksi sebagai scan gambar/foto. Mode Gemini Vision akan membaca halaman gambar secara visual bila API Key aktif.';
-            noticeEl.classList.remove('hidden');
-          } else {
-            noticeEl.classList.add('hidden');
-          }
-        }
-      }
-
-      // =========================================================================
-      // 8. PARSER LINTAS-HALAMAN & MESIN 52 ATURAN BAK (MODE LURING)
-      // =========================================================================
-      function findPageOfPattern(pageTexts, regex) {
-        for (let i = 0; i < pageTexts.length; i++) {
-          if (regex.test(pageTexts[i])) return i + 1;
-        }
-        return null;
-      }
-
-      function parseStructuredClaimData(text, pageTexts) {
-        const raw = String(text || '');
-        const pages = (pageTexts && pageTexts.length) ? pageTexts : splitTextIntoPages(raw);
-        const seps = Array.from(new Set((raw.match(/\b\d{4}[RS]\d{7}V\d{6}\b/gi) || []).map(function (s) { return s.toUpperCase(); })));
-        const maskedSeps = Array.from(new Set(raw.match(/\[SEP_\d+\]/g) || []));
-        const allSeps = seps.length ? seps : maskedSeps;
-
-        // Normalisasi DOB "/" vs "-" (Tambalan v4.1)
-        const rawDobs = [];
-        let m;
-        const dobRe = /(?:Tgl\.?\s*Lahir|Tanggal\s*Lahir)[^\n]{0,20}?(\d{2}[\/\-]\d{2}[\/\-](?:19|20)\d{2}|\[TGL_LAHIR_\d+\])/gi;
-        while ((m = dobRe.exec(raw)) !== null) {
-          const norm = m[1].replace(/-/g, '/');
-          if (rawDobs.indexOf(norm) < 0) rawDobs.push(norm);
-        }
-
-        const rmMatch = raw.match(/(?:No\.?\s*RM|Rekam\s*Medis)\s*[:=]\s*([0-9\-A-Z_\[\]]{4,20})/i);
-        const klsHakMatch = raw.match(/(?:Kls\.?\s*Hak|Hak\s*Kelas)\s*[:=]\s*(?:Kelas\s*)?([123I]+)/i);
-        const klsRawatMatch = raw.match(/(?:Kelas\s*Rawat|Ruang\s*Kelas)\s*[:=]\s*(?:KELAS\s*)?([123I]+)/i);
-        const poliMatches = [];
-        const poliRe = /(?:Poli\s*Tujuan|Poli\/Unit|Unit\s*Pelayanan)\s*[:=]\s*([A-Za-z\s\/]{2,30}?)(?=\s*\||\s*\n|$)/gi;
-        while ((m = poliRe.exec(raw)) !== null) {
-          const p = m[1].trim().toUpperCase();
-          if (p && poliMatches.indexOf(p) < 0) poliMatches.push(p);
-        }
-
-        let grandTotal = 0;
-        const totalMatch = raw.match(/(?:Grand\s*Total|Total\s*Tagihan|Jumlah\s*Tagihan)\s*[:=]?\s*(?:Rp\.?\s*)?([\d.,]{5,18})/i);
-        if (totalMatch) {
-          const clean = totalMatch[1].replace(/\./g, '').replace(/,\d{2}$/, '').replace(/[^\d]/g, '');
-          grandTotal = parseInt(clean, 10) || 0;
-        }
-
-        const icd10Found = Array.from(new Set(raw.match(/\b[A-TV-Z]\d{2}(?:\.\d{1,2})?\b/g) || []));
-        const icd9Found = Array.from(new Set(raw.match(/\b\d{2}\.\d{1,2}\b/g) || []));
-
-        function normClassNum(v) {
-          if (!v) return '';
-          const u = String(v).toUpperCase().trim();
-          if (u === 'III' || u === '3') return '3';
-          if (u === 'II' || u === '2') return '2';
-          if (u === 'I' || u === '1') return '1';
-          return u;
-        }
-
-        return {
-          pages: pages,
-          seps: allSeps,
-          dobs: rawDobs,
-          rm: rmMatch ? rmMatch[1] : '-',
-          klsHak: klsHakMatch ? normClassNum(klsHakMatch[1]) : '',
-          klsRawat: klsRawatMatch ? normClassNum(klsRawatMatch[1]) : '',
-          polis: poliMatches,
-          grandTotal: grandTotal,
-          icd10Found: icd10Found,
-          icd9Found: icd9Found
-        };
-      }
-
-      function runOfflineVerification(payload) {
-        const text = String(payload.cpptText || '');
-        const norm = normalizeText(text);
-        const pages = splitTextIntoPages(text);
-        const parsed = parseStructuredClaimData(text, pages);
-        const diagAll = normalizeText([payload.diagUtama, payload.diagSekunder, text].join(' '));
-        const procAll = normalizeText([payload.prosedur, text].join(' '));
-        const findings = [];
-        const reconRows = [];
-
-        function addFinding(ruleCode, severity, title, evidence, action, role, pageNum) {
-          findings.push({
-            id: 'F_' + ruleCode + '_' + (findings.length + 1),
-            ruleCode: ruleCode,
-            severity: severity,
-            title: title,
-            evidence: evidence,
-            action: action,
-            role: role || 'Koder RS',
-            page: pageNum || null
-          });
-        }
-
-        // --- A. REKONSILIASI LINTAS-HALAMAN DINAMIS ---
-        reconRows.push({
-          field: 'Nomor SEP',
-          sourceA: parsed.seps[0] || 'Tidak ditemukan',
-          sourceB: parsed.seps.length > 1 ? parsed.seps.slice(1).join(', ') : (parsed.seps[0] || '-'),
-          status: parsed.seps.length > 1 ? 'Beda' : (parsed.seps.length === 1 ? 'Sesuai' : 'Cek'),
-          page: findPageOfPattern(pages, /SEP/i)
-        });
-        if (parsed.seps.length > 1) {
-          addFinding('R29', 'Kritis', 'Multi-SEP / Nomor SEP Berbeda Lintas Halaman',
-            'Terdeteksi lebih dari 1 nomor SEP pada berkas: ' + parsed.seps.join(' vs '),
-            'Samakan nomor SEP antara lembar SEP, Resume Pulang, dan Rincian Tagihan sebelum kirim VEDIKA.',
-            'Admisi/SIMRS', findPageOfPattern(pages, new RegExp(parsed.seps[1].replace(/[[\]]/g, '\\$&'), 'i')));
-        }
-
-        reconRows.push({
-          field: 'Tanggal Lahir',
-          sourceA: parsed.dobs[0] || '-',
-          sourceB: parsed.dobs.length > 1 ? parsed.dobs.slice(1).join(', ') : (parsed.dobs[0] || '-'),
-          status: parsed.dobs.length > 1 ? 'Beda' : (parsed.dobs.length === 1 ? 'Sesuai' : 'Cek'),
-          page: findPageOfPattern(pages, /Lahir/i)
-        });
-        if (parsed.dobs.length > 1) {
-          addFinding('R30', 'Kritis', 'Selisih Tanggal Lahir Antar Dokumen',
-            'Tanggal lahir tidak konsisten lintas halaman: ' + parsed.dobs.join(' vs '),
-            'Perbaiki tanggal lahir di master pasien SIMRS agar cocok 100% dengan lembar SEP BPJS.',
-            'Admisi/SIMRS', findPageOfPattern(pages, /Lahir/i));
-        }
-
-        const hasPns = /pensiun\s*pns|pns\s*daerah|ppu/i.test(text);
-        const hasPbi = /bpjs\s*pbi|\bpbi\b/i.test(text);
-        const classMismatch = (parsed.klsHak && parsed.klsRawat && parsed.klsHak !== parsed.klsRawat) || (hasPns && hasPbi);
-        reconRows.push({
-          field: 'Hak Kelas / Kepesertaan',
-          sourceA: (parsed.klsHak ? 'Hak Kelas ' + parsed.klsHak : payload.kelas) + (hasPns ? ' (PNS/PPU)' : ''),
-          sourceB: (parsed.klsRawat ? 'Rawat Kelas ' + parsed.klsRawat : '-') + (hasPbi ? ' (PBI)' : ''),
-          status: classMismatch ? 'Beda' : 'Sesuai',
-          page: findPageOfPattern(pages, /Kls\.?\s*Hak|Kelas\s*Rawat|PBI/i)
-        });
-        if (classMismatch) {
-          addFinding('R31', 'Tinggi', 'Ketidaksesuaian Hak Kelas / Segmen Kepesertaan',
-            'Hak kelas/segmen pada SEP (' + (parsed.klsHak || payload.kelas) + (hasPns ? ' PNS/PPU' : '') + ') berbeda dengan kelas rawat/cara bayar tagihan (' + (parsed.klsRawat || '-') + (hasPbi ? ' PBI' : '') + ').',
-            'Verifikasi hak kelas di VClaim dan sinkronkan jaminan tagihan SIMRS.',
-            'Admisi/SIMRS', findPageOfPattern(pages, /Kelas\s*Rawat|PBI/i));
-        }
-
-        if (parsed.polis.length > 1) {
-          reconRows.push({
-            field: 'Poli Tujuan vs Unit',
-            sourceA: parsed.polis[0],
-            sourceB: parsed.polis.slice(1).join(', '),
-            status: 'Beda',
-            page: findPageOfPattern(pages, /Poli\/Unit|Unit\s*Pelayanan/i)
-          });
-          addFinding('R32', 'Tinggi', 'Perbedaan Poli Tujuan SEP vs Unit Pelayanan',
-            'Poli pada SEP (' + parsed.polis[0] + ') berbeda dengan unit pelayanan pada resume (' + parsed.polis.slice(1).join(', ') + ').',
-            'Lampirkan lembar konsul/rujukan internal atau koreksi poli SEP.',
-            'Admisi/SIMRS', findPageOfPattern(pages, /Poli\/Unit/i));
-        }
-
-        // --- B. ATURAN BAK KLINIS, KODING, OPERASI & FARMASI ---
-        const isAfakiaWithIol = /afakia/i.test(text) && (/iol|aspheric|foldable\s*lens|13\.71/i.test(text) || /13\.71/.test(procAll));
-        const noSeriKosong = /no\.?\s*seri\s*implant[^\n]{0,30}(kosong|tidak\s*diisi|\-\s*$)/i.test(text);
-        if (isAfakiaWithIol || noSeriKosong) {
-          reconRows.push({
-            field: 'Laporan Operasi vs Tagihan IOL',
-            sourceA: /afakia/i.test(text) ? 'Paska Bedah: AFAKIA / Seri IOL Kosong' : 'No. Seri IOL Kosong',
-            sourceB: 'Tagihan Lensa IOL / Kode 13.71',
-            status: 'Beda',
-            page: findPageOfPattern(pages, /Laporan\s*Operasi|Afakia|Implant/i)
-          });
-          addFinding('R21', 'Kritis', 'Kontradiksi Laporan Operasi (Afakia / No. Seri IOL Kosong) vs Tagihan Lensa',
-            'Laporan operasi mencatat paska bedah AFAKIA dan/atau No. Seri Implant kosong, namun rincian tagihan/kode 13.71 menagihkan lensa IOL.',
-            'Konfirmasi DPJP Mata: perbaiki diagnosis paska bedah menjadi Pseudofakia + tempel stiker batch IOL, atau batalkan tagihan lensa jika IOL batal dipasang.',
-            'DPJP', findPageOfPattern(pages, /Laporan\s*Operasi|Afakia|Implant/i));
-        }
-
-        const hasBmhpInDischarge = /obat\s*pulang[^\n]{0,160}(spuit|vicryl|benang|prolene|kasa|catgut|bisturi)/i.test(text);
-        if (hasBmhpInDischarge) {
-          addFinding('R40', 'Sedang', 'BMHP Ruang Operasi Masuk Daftar Obat Pulang',
-            'Terdeteksi item BMHP/alkes bedah (spuit/benang jahit) tercetak pada daftar Obat Pulang pasien.',
-            'Pindahkan BMHP bedah ke rincian tindakan kamar operasi agar tidak memicu pertanyaan verifikator.',
-            'Farmasi/Kasir', findPageOfPattern(pages, /Obat\s*Pulang/i));
-        }
-
-        const hasLevoDiff = /levofloxacin[^\n]{0,25}1\s*fls/i.test(text) && /levofloxacin[^\n]{0,25}2\s*fls/i.test(text);
-        const hasOmepDiff = /omeprazole[^\n]{0,25}10\s*kaps/i.test(text) && /omeprazole[^\n]{0,25}14\s*kaps/i.test(text);
-        if (hasLevoDiff || hasOmepDiff) {
-          addFinding('R39', 'Sedang', 'Selisih Kuantitas Obat Resume Pulang vs Rincian Tagihan',
-            'Jumlah obat pada Resume Pulang tidak sama dengan kuantitas obat pada Rincian Tagihan Farmasi.',
-            'Rekonsiliasi resep obat pulang dengan rincian billing Farmasi/Kasir.',
-            'Farmasi/Kasir', findPageOfPattern(pages, /Rincian\s*Tagihan/i));
-        }
-
-        const isTachy = /\br00\.0\b|tachycardia|takikardi/i.test(diagAll);
-        const hrMatch = text.match(/(?:nadi|hr)\s*[:=]?\s*(\d{2,3})\s*(?:x\/m|bpm)/i);
-        if (isTachy && hrMatch && parseInt(hrMatch[1], 10) < 100) {
-          reconRows.push({
-            field: 'Diagnosis R00.0 vs TTV/EKG',
-            sourceA: 'Tachycardia (R00.0)',
-            sourceB: 'Nadi/EKG ' + hrMatch[1] + ' x/m (Normal < 100)',
-            status: 'Beda',
-            page: findPageOfPattern(pages, /EKG|Nadi|R00\.0/i)
-          });
-          addFinding('R04', 'Kritis', 'Diagnosis Tachycardia (R00.0) Bertentangan dengan Nadi/EKG',
-            'Pasien dikoding R00.0 (Tachycardia), padahal hasil TTV/EKG menunjukkan frekuensi ' + hrMatch[1] + ' x/menit (Sinus Rhythm normal < 100).',
-            'Konfirmasi DPJP untuk menghapus kode R00.0 atau melampirkan bukti strip EKG saat takikardia.',
-            'DPJP', findPageOfPattern(pages, /EKG|Nadi/i));
-        }
-
-        const isPrb7Day = (/prb|prolanis/i.test(text) || /candesartan|amlodipine|metformin|bisoprolol/i.test(text)) && /\b7\s*(?:tab|tablet|hari)\b/i.test(text);
-        if (isPrb7Day) {
-          addFinding('R38', 'Tinggi', 'Pola Fragmentasi Obat Kronis PRB 7 Hari',
-            'Ditemukan pemberian obat kronis (mis. Candesartan/antihipertensi/DM) hanya 7 tablet pada peserta PRB/Prolanis tanpa penegakan diagnosis kronis yang selaras.',
-            'Pastikan klaim obat kronis mengikuti skema 23+7 hari atau rujuk balik PRB serta cantumkan diagnosis penyerta bila relevan.',
-            'Farmasi/Kasir', findPageOfPattern(pages, /PRB|Candesartan|7\s*tab/i));
-        }
-
-        // Mesin aturan BAK deklaratif tambahan
-        const BAK_CHECKS = [
-          { code:'R01', sev:'Tinggi', role:'Koder RS', test: function(){ return /\ba1[56]\b|\btb\s*paru/i.test(diagAll) && /\bj18(\.\d)?\b|pneumonia/i.test(diagAll); }, title:'Kombinasi TB Paru (A15) + Pneumonia (J18.9) Terpisah', ev:'Ditemukan kode TB Paru bersamaan dengan Pneumonia J18.9 tanpa bukti pneumonia bakterial sekunder tersendiri.', act:'Gabungkan kode ke TB Paru atau lampirkan bukti kultur/klinis pneumonia sekunder.' },
-          { code:'R02', sev:'Tinggi', role:'Koder RS', test: function(){ return /\be45\b|stunting/i.test(diagAll); }, title:'Kode Stunting (E45) Rawan Pending VEDIKA', ev:'Kode E45 terdeteksi pada berkas tanpa kelengkapan kurva Z-score WHO & asuhan gizi khusus.', act:'Evaluasi kembali kode gizi (E43/E44) atau lengkapi bukti antropometri WHO.' },
-          { code:'R03', sev:'Kritis', role:'Koder RS', test: function(){ return /\bz09\.8\b/i.test(diagAll) && (payload.service === 'IGD' || /poli\s*tujuan\s*[:=]\s*igd/i.test(text)); }, title:'Kode Z09.8 Digunakan di IGD / Pelayanan Akut', ev:'Kode kontrol Z09.8 diajukan pada layanan IGD yang tidak sesuai kaidah kegawatdaruratan.', act:'Ganti ke diagnosis klinis aktual atau alihkan ke layanan poli rawat jalan.' },
-          { code:'R05', sev:'Tinggi', role:'Koder RS', test: function(){ return /\bi10\b/i.test(diagAll) && /\b(i50|n18)(\.\d)?\b/i.test(diagAll); }, title:'Hipertensi (I10) Tidak Digabung ke Kode Kombinasi I11/I12/I13', ev:'Terdeteksi I10 terpisah dari gagal jantung (I50) atau penyakit ginjal kronik (N18).', act:'Gunakan kode kombinasi I11.x, I12.x, atau I13.x sesuai kaidah ICD-10.' },
-          { code:'R06', sev:'Sedang', role:'Koder RS', test: function(){ return /\be11\.9\b/i.test(diagAll) && /ulkus|gangren|nefropati|ketoasidosis|\bl97\b/i.test(diagAll); }, title:'DM E11.9 (Tanpa Komplikasi) Padahal Ada Komplikasi Klinis', ev:'Kode E11.9 bertentangan dengan temuan komplikasi DM pada berkas.', act:'Spesifikkan digit keempat kode DM (mis. E11.5 / E11.2).' },
-          { code:'R08', sev:'Kritis', role:'DPJP', test: function(){ return /\ba41(\.\d)?\b|sepsis/i.test(diagAll) && !/sofa\s*[:=>]?\s*[2-9]|laktat|prokalsitonin/i.test(text); }, title:'Diagnosis Sepsis (A41.x) Tanpa Bukti Skor SOFA / Penunjang', ev:'Klaim Sepsis tidak disertai perhitungan skor SOFA >= 2, kadar laktat, atau prokalsitonin.', act:'Lengkapi lembar skor SOFA dan bukti disfungsi organ dari DPJP.' },
-          { code:'R09', sev:'Tinggi', role:'DPJP', test: function(){ return /\bj96(\.\d)?\b|gagal\s*napas/i.test(diagAll) && !/agd|pao2|paco2|ventilator/i.test(text); }, title:'Gagal Napas (J96.x) Tanpa Lampiran AGD / Bukti Hipoksemia', ev:'Kode J96 tidak didukung hasil AGD maupun catatan bantuan napas intensif.', act:'Lampirkan hasil AGD/SpO2 berkala pada berkas klaim.' },
-          { code:'R10', sev:'Tinggi', role:'DPJP', test: function(){ return /\bi6[13](\.\d)?\b/i.test(diagAll) && !/ct[\s\-]*scan\s*(kepala|otak)\s*[:=]?\s*(infark|perdarahan|normal|tampak)/i.test(text); }, title:'Stroke Spesifik (I61/I63) Tanpa Ekspertise CT-Scan Kepala', ev:'Kode stroke hemoragik/iskemik diajukan tanpa bukti bacaan CT-Scan kepala.', act:'Lampirkan hasil CT-Scan kepala atau sesuaikan kode ke I64.' },
-          { code:'R16', sev:'Tinggi', role:'DPJP', test: function(){ return (/\bp59(\.\d)?\b|ikterus\s*neonat/i.test(diagAll) || /99\.83|fototerapi/i.test(procAll)) && !/bilirubin\s*[^\n]{0,20}\d/i.test(text); }, title:'Ikterus Neonatorum / Fototerapi (99.83) Tanpa Kadar Bilirubin', ev:'Tindakan fototerapi neonatus belum melampirkan kadar bilirubin serum.', act:'Lampirkan hasil laboratorium bilirubin pre-post fototerapi.' },
-          { code:'R17', sev:'Kritis', role:'DPJP', test: function(){ return (/\bo82(\.\d)?\b/i.test(diagAll) || /\b74\.[0-9]\b/.test(procAll)) && /tanpa\s*indikasi|tidak\s*mencantumkan\s*indikasi/i.test(text); }, title:'Sectio Caesarea (O82 / 74.x) Tanpa Indikasi Medis & Partograf', ev:'Laporan operasi SC belum memuat indikasi medis jelas dan partograf/CTG.', act:'Lengkapi indikasi medis SC dan lampirkan partograf/CTG.' },
-          { code:'R22', sev:'Kritis', role:'Koder RS', test: function(){ return /otover|katarak\s*ke[\-\s]*3/i.test(text); }, title:'Potensi OTOVER Operasi Katarak > 2 Kali', ev:'Terdeteksi indikasi riwayat operasi katarak melebihi 2 kali pada kartu yang sama.', act:'Audit riwayat SEP peserta di VClaim sebelum mengajukan klaim.' },
-          { code:'R23', sev:'Sedang', role:'Koder RS', test: function(){ return /unbundling|86\.59/i.test(procAll) && /47\.09|operasi|apendektomi/i.test(norm); }, title:'Potensi Unbundling Prosedur Minor (86.59)', ev:'Kode penjahitan kulit/prosedur minor dikoding terpisah dari paket operasi utama.', act:'Hapus kode ICD-9-CM yang sudah menjadi bagian inheren tindakan utama.' },
-          { code:'R24', sev:'Tinggi', role:'Admisi/SIMRS', test: function(){ return /\b88\.76\b|usg\s*abdomen/i.test(procAll) && /tidak\s*ada\s*lembar\s*bacaan|tanpa\s*(ekspertise|bacaan)|kolom\s*kosong/i.test(text); }, title:'Prosedur USG Abdomen (88.76) Tanpa Lembar Ekspertise', ev:'Kode 88.76 tercantum di klaim tetapi hasil bacaan USG tidak ditemukan.', act:'Lampirkan lembar ekspertise USG bertandatangan dokter radiologi atau hapus kode 88.76.' },
-          { code:'R34', sev:'Tinggi', role:'Admisi/SIMRS', test: function(){ return /kolom\s*kosong|belum\s*dilampirkan|tanpa\s*tanda\s*tangan/i.test(text); }, title:'Berkas Tidak Lengkap (Kolom Penunjang Kosong / Tanpa TTD)', ev:'Terdeteksi kolom radiologi/penunjang kosong atau dokumen belum ditandatangani.', act:'Lengkapi hasil penunjang yang belum tercetak dan pastikan TTE/TTD DPJP lengkap.' },
-          { code:'R49', sev:'Tinggi', role:'DPJP', test: function(){ return Boolean(payload.readmission) || /readmisi|pulang\s*rawat\s*inap\s*\d+\s*hari\s*lalu/i.test(text); }, title:'Risiko Audit Readmisi <= 30 Hari', ev:'Pasien memiliki riwayat rawat inap <= 30 hari sebelumnya dengan keluhan serupa.', act:'Lampirkan resume episode sebelumnya & penjelasan DPJP bahwa pasien pulang sembuh dan kini kekambuhan akut baru.' }
-        ];
-
-        BAK_CHECKS.forEach(function (chk) {
-          if (chk.test()) {
-            addFinding(chk.code, chk.sev, chk.title, chk.ev, chk.act, chk.role, findPageOfPattern(pages, new RegExp(chk.code + '|kolom|usg|sepsis|katarak|readmisi|pulang', 'i')));
-          }
-        });
-
-        // Hitung skor risiko
-        let riskScore = 0;
-        findings.forEach(function (f) {
-          riskScore += (f.severity === 'Kritis' ? 35 : f.severity === 'Tinggi' ? 22 : 12);
-        });
-        riskScore = Math.min(98, riskScore);
-        const status = riskScore >= 50 ? 'Risiko Tinggi Pending' : riskScore >= 20 ? 'Waspada — Perlu Revisi' : 'Layak / Siap Kirim VEDIKA';
-
-        const roleChecklist = { 'DPJP': [], 'Koder RS': [], 'Farmasi/Kasir': [], 'Admisi/SIMRS': [] };
-        findings.forEach(function (f) {
-          const r = roleChecklist[f.role] ? f.role : 'Koder RS';
-          roleChecklist[r].push('[' + f.ruleCode + '] ' + f.action);
-        });
-
-        return {
-          mode: 'offline',
-          modelLabel: 'Mode Luring (Parser Lintas-Halaman + 52 BAK)',
-          status: status,
-          riskScore: riskScore,
-          executiveSummary: findings.length > 0
-            ? 'Ditemukan ' + findings.length + ' temuan pra-VEDIKA (' + findings.filter(function (x) { return x.severity === 'Kritis'; }).length + ' Kritis) yang berpotensi menahan pencairan klaim' + (parsed.grandTotal ? ' senilai ' + formatRupiah(parsed.grandTotal) : '') + '. Selesaikan checklist per peran sebelum berkas dikunci.'
-            : 'Tidak ditemukan pelanggaran dari 52 Aturan BAK maupun kontradiksi lintas-halaman pada pemeriksaan luring. Berkas siap dilanjutkan ke tahap finalisasi E-Klaim.',
-          parsed: parsed,
-          reconciliation: reconRows,
-          findings: findings,
-          roleChecklist: roleChecklist,
-          icdSuggestions: [],
-          draftResume: ''
-        };
-      }
-
-      // =========================================================================
-      // 9. INTEGRASI GEMINI API (PDF NATIVE + VISION FALLBACK + MERGE 52 BAK)
-      // =========================================================================
-      async function runGeminiVerification(payload, offlineResult, apiKey, model, piiMaskMode) {
-        const textToSend = piiMaskMode ? deidentifyClaimText(payload.cpptText).maskedText : payload.cpptText;
-        const prompt =
-          'Anda adalah Verifikator Senior VEDIKA BPJS Kesehatan & Konsultan Case Mix RS Indonesia.\n' +
-          'Audit berkas klaim berikut secara tajam lintas-halaman (SEP vs Resume Pulang vs Rincian Tagihan vs Laporan Operasi vs Penunjang).\n' +
-          'Metadata input: Layanan=' + payload.service + ', Kelas=' + payload.kelas + ', ICD10 Utama=' + (payload.diagUtama || '-') + ', Sekunder=' + (payload.diagSekunder || '-') + ', ICD9=' + (payload.prosedur || '-') + ', Readmisi=' + (payload.readmission ? 'Ya' : 'Tidak') + '.\n' +
-          'Balas HANYA dalam JSON valid (tanpa teks tambahan di luar JSON) dengan struktur persis:\n' +
-          '{\n' +
-          '  "executiveSummary": "ringkasan eksekutif tajam 2-3 kalimat",\n' +
-          '  "riskScore": 0,\n' +
-          '  "reconciliation": [{"field":"nama field","sourceA":"nilai sumber 1","sourceB":"nilai sumber 2","status":"Sesuai|Beda|Cek","page":1}],\n' +
-          '  "findings": [{"ruleCode":"R21","severity":"Kritis|Tinggi|Sedang","title":"judul temuan","evidence":"bukti spesifik lintas halaman","action":"langkah perbaikan konkret","role":"DPJP|Koder RS|Farmasi/Kasir|Admisi/SIMRS","page":1}],\n' +
-          '  "icdSuggestions": ["saran kode ICD-10 / ICD-9-CM bila perlu koreksi"],\n' +
-          '  "draftResume": "draf singkat catatan klarifikasi / perbaikan resume bila diperlukan"\n' +
-          '}\n\n' +
-          'ISI TEKS BERKAS:\n' + textToSend.slice(0, 65000);
-
-        const parts = [{ text: prompt }];
-        if (!piiMaskMode) {
-          if (isNativePdfEnabled() && lastUploadedPdfBase64) {
-            parts.push({ inlineData: { mimeType: 'application/pdf', data: lastUploadedPdfBase64 } });
-          } else if (isVisionModeEnabled() && uploadedAttachments.length > 0) {
-            uploadedAttachments.slice(0, 8).forEach(function (att) {
-              parts.push({ inlineData: { mimeType: att.mimeType, data: att.data } });
-            });
-          }
-        }
-
-        const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(apiKey);
-        const resp = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ role: 'user', parts: parts }],
-            generationConfig: { temperature: 0.15, responseMimeType: 'application/json' }
-          })
-        });
-
-        if (!resp.ok) {
-          let errMsg = 'HTTP ' + resp.status;
-          try { const j = await resp.json(); errMsg = (j.error && j.error.message) || errMsg; } catch (e) {}
-          if (resp.status === 404) throw new Error('Model "' + model + '" tidak tersedia (404). Coba ganti pilihan model di menu API Key.');
-          if (resp.status === 403 || resp.status === 401) throw new Error('API Key tidak valid atau ditolak (401/403). Periksa ulang kunci Gemini Anda.');
-          if (resp.status === 429) throw new Error('Batas kuota API terlampaui (429). Tunggu 1 menit atau gunakan Paid Tier.');
-          throw new Error('Gemini API gagal: ' + errMsg);
-        }
-
-        const data = await resp.json();
-        const rawOut = (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts || [])
-          .map(function (p) { return p.text || ''; }).join('\n').trim();
-        const cleaned = rawOut.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
-        const ai = JSON.parse(cleaned);
-
-        // Gabungkan temuan AI + 52 BAK tanpa duplikasi ruleCode+judul identik
-        const mergedFindings = (offlineResult.findings || []).slice();
-        (ai.findings || []).forEach(function (af, idx) {
-          const dup = mergedFindings.some(function (mf) {
-            return mf.ruleCode === af.ruleCode && normalizeText(mf.title).slice(0, 22) === normalizeText(af.title).slice(0, 22);
-          });
-          if (!dup) {
-            mergedFindings.push({
-              id: 'AI_' + (af.ruleCode || 'GEN') + '_' + (idx + 1),
-              ruleCode: af.ruleCode || 'AI',
-              severity: af.severity || 'Tinggi',
-              title: af.title || 'Temuan AI Lintas-Halaman',
-              evidence: af.evidence || '-',
-              action: af.action || '-',
-              role: af.role || 'Koder RS',
-              page: af.page || null
-            });
-          }
-        });
-
-        const mergedRecon = (ai.reconciliation && ai.reconciliation.length) ? ai.reconciliation : offlineResult.reconciliation;
-        const finalRisk = Math.max(offlineResult.riskScore, Math.min(99, Number(ai.riskScore) || 0));
-        const roleChecklist = { 'DPJP': [], 'Koder RS': [], 'Farmasi/Kasir': [], 'Admisi/SIMRS': [] };
-        mergedFindings.forEach(function (f) {
-          const r = roleChecklist[f.role] ? f.role : 'Koder RS';
-          roleChecklist[r].push('[' + f.ruleCode + '] ' + f.action);
-        });
-
-        return {
-          mode: 'gemini',
-          modelLabel: 'Gemini (' + model + (piiMaskMode ? ' • Sensor PII' : (lastUploadedPdfBase64 && isNativePdfEnabled() ? ' • PDF Native' : ' • Vision')) + ') + 52 BAK',
-          status: finalRisk >= 50 ? 'Risiko Tinggi Pending' : finalRisk >= 20 ? 'Waspada — Perlu Revisi' : 'Layak / Siap Kirim VEDIKA',
-          riskScore: finalRisk,
-          executiveSummary: ai.executiveSummary || offlineResult.executiveSummary,
-          parsed: offlineResult.parsed,
-          reconciliation: mergedRecon,
-          findings: mergedFindings,
-          roleChecklist: roleChecklist,
-          icdSuggestions: ai.icdSuggestions || [],
-          draftResume: ai.draftResume || ''
-        };
-      }
-
-      // =========================================================================
-      // 10. RENDER HASIL VERIFIKASI, QUERY WA, MARKDOWN & KALIBRASI PILOT
-      // =========================================================================
-      function maskRmForWa(rm) {
-        const s = String(rm || '').replace(/\s+/g, '');
-        if (!s || s === '-') return '***';
-        return '***' + s.slice(-3);
-      }
-
-      function buildRoleWaQuery(role, result, payload) {
-        const rmMasked = maskRmForWa(result.parsed && result.parsed.rm);
-        const items = (result.roleChecklist && result.roleChecklist[role]) || [];
-        const greeting = role === 'DPJP' ? "Assalamu'alaikum dok, izin konfirmasi berkas pra-VEDIKA" : ('Halo tim ' + role + ', izin koordinasi berkas pra-VEDIKA');
-        const body = items.length
-          ? items.map(function (it, i) { return (i + 1) + '. ' + it; }).join('\n')
-          : 'Mohon bantu verifikasi kelengkapan berkas klaim agar siap kirim VEDIKA.';
-        return greeting + ' (RM ' + rmMasked + ', ' + (payload.fileName || payload.service) + '):\n' + body + '\n\nMohon arahan/revisinya sebelum batas kirim klaim. Terima kasih. — ' + currentAuditorName;
-      }
-
-      function buildMarkdownReport(result, payload) {
-        const lines = [
-          '# Laporan Verifikasi Mandiri Internal RS — MirVEDIKA Pro',
-          '- **Pemeriksa:** ' + currentAuditorName,
-          '- **Berkas:** ' + (payload.fileName || 'Input Teks Manual'),
-          '- **Mode Mesin:** ' + result.modelLabel,
-          '- **Status:** ' + result.status + ' (Skor Risiko: ' + result.riskScore + '/100)',
-          '',
-          '## Ringkasan Eksekutif',
-          result.executiveSummary,
-          '',
-          '## Tabel Rekonsiliasi Lintas-Halaman',
-          '| Parameter | Sumber A | Sumber B | Status |',
-          '| :--- | :--- | :--- | :--- |'
-        ];
-        (result.reconciliation || []).forEach(function (r) {
-          lines.push('| ' + (r.field || '-') + ' | ' + (r.sourceA || '-') + ' | ' + (r.sourceB || '-') + ' | ' + (r.status || '-') + ' |');
-        });
-        lines.push('', '## Daftar Temuan Prioritas');
-        if (!result.findings.length) {
-          lines.push('- Tidak ada temuan pelanggaran.');
-        } else {
-          result.findings.forEach(function (f, i) {
-            lines.push((i + 1) + '. **[' + f.ruleCode + ' • ' + f.severity + '] ' + f.title + '** (' + f.role + ')' + (f.page ? ' — Hal. ' + f.page : ''));
-            lines.push('   - *Bukti:* ' + f.evidence);
-            lines.push('   - *Tindak Lanjut:* ' + f.action);
-          });
-        }
-        return lines.join('\n');
-      }
-
-      function renderVerifyResult(result, payload) {
-        lastVerifyResult = result;
-        lastVerifyPayload = payload;
-        toggleEl('verifyEmptyState', false);
-        toggleEl('verifyLoadingState', false);
-        const container = byId('verifyResultArea');
-        container.classList.remove('hidden');
-
-        const isHigh = result.riskScore >= 50;
-        const isMed = result.riskScore >= 20 && result.riskScore < 50;
-        const bannerCls = isHigh ? 'bg-rose-50 border-rose-300 text-rose-950' : isMed ? 'bg-amber-50 border-amber-300 text-amber-950' : 'bg-emerald-50 border-emerald-300 text-emerald-950';
-        const scoreBadgeCls = isHigh ? 'bg-rose-600 text-white' : isMed ? 'bg-amber-500 text-white' : 'bg-emerald-600 text-white';
-
-        // Perbandingan Baseline Revisi (jika ada)
-        let baselineHtml = '';
-        if (revisionBaseline) {
-          const diff = revisionBaseline.count - result.findings.length;
-          const bCls = diff > 0 ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : diff === 0 ? 'bg-slate-50 border-slate-300 text-slate-800' : 'bg-rose-50 border-rose-300 text-rose-900';
-          baselineHtml =
-            '<div class="print-card p-3.5 rounded-2xl border ' + bCls + ' flex flex-wrap items-center justify-between gap-2 text-xs">' +
-              '<div><strong>Audit Ulang / Cek Revisi:</strong> Baseline sebelumnya <strong>' + revisionBaseline.count + ' temuan</strong> &rarr; Sekarang <strong>' + result.findings.length + ' temuan</strong> ' +
-              (result.findings.length === 0 ? '<span class="ml-1 px-2 py-0.5 rounded-full bg-emerald-600 text-white font-bold">Siap Kirim VEDIKA</span>' : (diff > 0 ? '(Berkurang ' + diff + ' temuan)' : '')) + '</div>' +
-              '<button type="button" id="btnClearBaseline" class="no-print text-[11px] font-bold underline">Hapus Baseline</button>' +
-            '</div>';
-        }
-
-        // Tabel Rekonsiliasi
-        const reconRowsHtml = (result.reconciliation || []).map(function (r) {
-          const stCls = r.status === 'Beda' ? 'bg-rose-100 text-rose-800' : r.status === 'Sesuai' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800';
-          const pageBtn = r.page && lastUploadedPdfFile
-            ? ' <button type="button" data-jump-page="' + r.page + '" class="btn-jump-page no-print ml-1 px-1.5 py-0.5 rounded bg-sky-100 hover:bg-sky-200 text-sky-800 font-mono-code text-[10px] font-bold">Hal. ' + r.page + '</button>'
-            : (r.page ? ' <span class="text-[10px] text-slate-400">(Hal. ' + r.page + ')</span>' : '');
-          return '<tr class="border-t border-slate-100">' +
-            '<td class="py-2 px-3 font-bold text-slate-800">' + escapeHtml(r.field || '-') + pageBtn + '</td>' +
-            '<td class="py-2 px-3 text-slate-700 font-mono-code text-[11px]">' + escapeHtml(r.sourceA || '-') + '</td>' +
-            '<td class="py-2 px-3 text-slate-700 font-mono-code text-[11px]">' + escapeHtml(r.sourceB || '-') + '</td>' +
-            '<td class="py-2 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ' + stCls + '">' + escapeHtml(r.status || '-') + '</span></td>' +
-          '</tr>';
-        }).join('');
-
-        // Kartu Temuan + Tombol Kalibrasi Pilot
-        const findingsHtml = result.findings.length === 0
-          ? '<div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-900 text-center">Tidak ada temuan pelanggaran BAK maupun inkonsistensi lintas-halaman.</div>'
-          : result.findings.map(function (f) {
-              const sevCls = f.severity === 'Kritis' ? 'bg-rose-100 text-rose-800 border-rose-200' : f.severity === 'Tinggi' ? 'bg-amber-100 text-amber-800 border-amber-200' : 'bg-sky-100 text-sky-800 border-sky-200';
-              const pageJump = f.page
-                ? (lastUploadedPdfFile
-                    ? '<button type="button" data-jump-page="' + f.page + '" class="btn-jump-page no-print px-2 py-0.5 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 font-mono-code text-[10px] font-bold">Lihat Hal. ' + f.page + '</button>'
-                    : '<span class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-600 font-mono-code text-[10px] font-bold">Hal. ' + f.page + '</span>')
-                : '';
-              return '<div class="print-card p-4 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-2">' +
-                '<div class="flex flex-wrap items-center justify-between gap-2">' +
-                  '<div class="flex flex-wrap items-center gap-1.5">' +
-                    '<span class="px-2 py-0.5 rounded-lg bg-slate-900 text-white font-mono-code text-[10px] font-bold">' + escapeHtml(f.ruleCode) + '</span>' +
-                    '<span class="px-2 py-0.5 rounded-lg border text-[10px] font-extrabold ' + sevCls + '">' + escapeHtml(f.severity) + '</span>' +
-                    '<span class="px-2 py-0.5 rounded-lg bg-teal-50 text-teal-800 border border-teal-200 text-[10px] font-bold">PIC: ' + escapeHtml(f.role) + '</span>' +
-                    pageJump +
-                  '</div>' +
-                  '<div class="no-print flex items-center gap-1">' +
-                    '<button type="button" data-pilot-verdict="Tepat" data-finding-code="' + escapeHtml(f.ruleCode) + '" data-finding-title="' + escapeHtml(f.title) + '" class="btn-pilot-vote px-2 py-0.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-[10px] font-bold">✓ Tepat</button>' +
-                    '<button type="button" data-pilot-verdict="Salah Deteksi" data-finding-code="' + escapeHtml(f.ruleCode) + '" data-finding-title="' + escapeHtml(f.title) + '" class="btn-pilot-vote px-2 py-0.5 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-800 text-[10px] font-bold">✕ Salah</button>' +
-                  '</div>' +
-                '</div>' +
-                '<div class="text-xs sm:text-sm font-extrabold text-slate-900">' + escapeHtml(f.title) + '</div>' +
-                '<div class="text-xs text-slate-600"><strong>Bukti:</strong> ' + escapeHtml(f.evidence) + '</div>' +
-                '<div class="text-xs text-teal-900 bg-teal-50/70 border border-teal-200/80 rounded-xl px-3 py-2"><strong>Tindak Lanjut:</strong> ' + escapeHtml(f.action) + '</div>' +
-              '</div>';
-            }).join('');
-
-        // Checklist per peran + Tombol WA
-        const roles = ['DPJP', 'Koder RS', 'Farmasi/Kasir', 'Admisi/SIMRS'];
-        const waBtnsHtml = roles.map(function (r) {
-          const cnt = (result.roleChecklist[r] || []).length;
-          return '<button type="button" data-wa-role="' + r + '" class="btn-wa-role px-3 py-2 rounded-xl border text-xs font-bold flex items-center justify-between gap-2 ' + (cnt > 0 ? 'bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-900' : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-600') + '">' +
-            '<span>Salin WA ' + r + '</span><span class="px-1.5 py-0.5 rounded-full bg-white text-[10px] font-extrabold">' + cnt + '</span></button>';
-        }).join('');
-
-        // Saran ICD / Draf Resume dari Gemini
-        const extraAiHtml = ((result.icdSuggestions && result.icdSuggestions.length) || result.draftResume)
-          ? '<div class="print-card p-4 rounded-2xl bg-indigo-50/50 border border-indigo-200 space-y-2">' +
-              '<div class="text-xs font-extrabold text-indigo-900">Saran Kode ICD &amp; Draf Klarifikasi AI</div>' +
-              (result.icdSuggestions && result.icdSuggestions.length ? '<ul class="list-disc pl-5 text-xs text-indigo-900 space-y-1">' + result.icdSuggestions.map(function (s) { return '<li>' + escapeHtml(s) + '</li>'; }).join('') + '</ul>' : '') +
-              (result.draftResume ? '<pre class="p-3 rounded-xl bg-white border border-indigo-200 text-[11px] font-mono-code whitespace-pre-wrap text-slate-800">' + escapeHtml(result.draftResume) + '</pre>' : '') +
-            '</div>'
-          : '';
-
-        container.innerHTML =
-          baselineHtml +
-          '<div class="print-card p-5 rounded-2xl border ' + bannerCls + ' space-y-3">' +
-            '<div class="flex flex-wrap items-start justify-between gap-3">' +
-              '<div>' +
-                '<div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/80 border border-slate-200 text-[10px] font-bold text-slate-700 mb-1.5">' + escapeHtml(result.modelLabel) + '</div>' +
-                '<h3 class="text-base sm:text-lg font-extrabold">' + escapeHtml(result.status) + '</h3>' +
-              '</div>' +
-              '<div class="flex items-center gap-2">' +
-                '<span class="px-3 py-1.5 rounded-xl text-xs font-extrabold ' + scoreBadgeCls + '">Risiko ' + result.riskScore + '/100</span>' +
-                (result.mode === 'offline' ? '<button type="button" id="btnOpenApiFromBanner" class="no-print px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">Aktifkan Gemini Vision</button>' : '') +
-              '</div>' +
-            '</div>' +
-            '<p class="text-xs sm:text-sm leading-relaxed">' + escapeHtml(result.executiveSummary) + '</p>' +
-            '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">' +
-              '<div class="p-2.5 rounded-xl bg-white/85 border border-slate-200/80"><div class="text-[10px] text-slate-500">Temuan</div><div class="text-sm font-extrabold text-slate-900">' + result.findings.length + ' Poin</div></div>' +
-              '<div class="p-2.5 rounded-xl bg-white/85 border border-slate-200/80"><div class="text-[10px] text-slate-500">Nomor SEP</div><div class="text-sm font-extrabold text-slate-900">' + (result.parsed.seps.length || 0) + ' Terbaca</div></div>' +
-              '<div class="p-2.5 rounded-xl bg-white/85 border border-slate-200/80"><div class="text-[10px] text-slate-500">No. RM</div><div class="text-xs font-mono-code font-bold text-slate-900 truncate">' + escapeHtml(result.parsed.rm || '-') + '</div></div>' +
-              '<div class="p-2.5 rounded-xl bg-white/85 border border-slate-200/80"><div class="text-[10px] text-slate-500">Estimasi Tagihan</div><div class="text-xs font-extrabold text-slate-900">' + (result.parsed.grandTotal ? formatRupiah(result.parsed.grandTotal) : '-') + '</div></div>' +
-            '</div>' +
-            '<div class="no-print flex flex-wrap gap-2 pt-1">' +
-              '<button type="button" id="btnCopyMarkdown" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-xs font-bold text-slate-800">Salin Laporan (MD)</button>' +
-              '<button type="button" id="btnCopyAiPrompt" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-xs font-bold text-slate-800">Salin Prompt AI Chat</button>' +
-              '<button type="button" id="btnPrintReport" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">Cetak / Simpan PDF</button>' +
-            '</div>' +
-          '</div>' +
-
-          '<div class="print-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">' +
-            '<div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">' +
-              '<h4 class="text-xs font-extrabold text-slate-900">Tabel Rekonsiliasi Lintas-Halaman</h4>' +
-              '<span class="text-[10px] text-slate-500">SEP • Resume Pulang • Tagihan • Laporan Operasi</span>' +
-            '</div>' +
-            '<div class="overflow-x-auto"><table class="w-full text-left text-xs">' +
-              '<thead class="bg-slate-50/70 text-[10px] uppercase text-slate-500"><tr><th class="py-2 px-3">Parameter</th><th class="py-2 px-3">Sumber A</th><th class="py-2 px-3">Sumber B</th><th class="py-2 px-3">Status</th></tr></thead>' +
-              '<tbody>' + reconRowsHtml + '</tbody>' +
-            '</table></div>' +
-          '</div>' +
-
-          '<div class="space-y-2.5">' +
-            '<div class="flex items-center justify-between"><h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Bedah Temuan Prioritas &amp; Kalibrasi Pilot</h4></div>' +
-            findingsHtml +
-          '</div>' +
-
-          extraAiHtml +
-
-          '<div class="no-print p-4 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-2.5">' +
-            '<div class="text-xs font-extrabold text-slate-900">Salin Query WhatsApp Cepat per Peran (No. RM Disamarkan)</div>' +
-            '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' + waBtnsHtml + '</div>' +
-          '</div>' +
-
-          '<div class="no-print p-4 rounded-2xl bg-amber-50/60 border border-amber-200 space-y-2">' +
-            '<div class="text-xs font-extrabold text-amber-900">+ Catatan Pola Pending Terlewat (Usulan Aturan BAK R53+)</div>' +
-            '<div class="flex flex-col sm:flex-row gap-2">' +
-              '<input id="inputMissedNote" type="text" placeholder="Tulis pola pending yang tidak tertangkap sistem pada berkas ini..." class="flex-1 px-3 py-2 rounded-xl border border-amber-300 bg-white text-xs" />' +
-              '<button type="button" id="btnAddMissedLog" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold">Simpan ke Log Pilot</button>' +
-            '</div>' +
-          '</div>';
-
-        // Binding interaksi di dalam hasil
-        if (byId('btnOpenApiFromBanner')) byId('btnOpenApiFromBanner').addEventListener('click', openApiKeyModal);
-        if (byId('btnClearBaseline')) byId('btnClearBaseline').addEventListener('click', function () {
-          revisionBaseline = null;
-          renderVerifyResult(result, payload);
-          showToast('Baseline revisi dihapus.');
-        });
-        if (byId('btnCopyMarkdown')) byId('btnCopyMarkdown').addEventListener('click', function () {
-          copyToClipboard(buildMarkdownReport(result, payload), 'Laporan Markdown');
-        });
-        if (byId('btnCopyAiPrompt')) byId('btnCopyAiPrompt').addEventListener('click', function () {
-          const pTxt = 'Lakukan audit VEDIKA BPJS lintas-halaman untuk berkas klaim berikut:\n\n' + deidentifyClaimText(payload.cpptText).maskedText;
-          copyToClipboard(pTxt, 'Prompt AI Chat (Sensor PII)');
-        });
-        if (byId('btnPrintReport')) byId('btnPrintReport').addEventListener('click', function () {
-          if (byId('printAuditorName')) byId('printAuditorName').textContent = currentAuditorName;
-          if (byId('printTimestamp')) byId('printTimestamp').textContent = new Date().toLocaleString('id-ID');
-          window.print();
-        });
-        container.querySelectorAll('.btn-jump-page').forEach(function (btn) {
-          btn.addEventListener('click', function () { openPdfPreviewAtPage(parseInt(btn.getAttribute('data-jump-page'), 10) || 1); });
-        });
-        container.querySelectorAll('.btn-wa-role').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            const role = btn.getAttribute('data-wa-role');
-            copyToClipboard(buildRoleWaQuery(role, result, payload), 'Query WA ' + role);
-          });
-        });
-        container.querySelectorAll('.btn-pilot-vote').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            addPilotLogEntry({
-              verdict: btn.getAttribute('data-pilot-verdict'),
-              ruleCode: btn.getAttribute('data-finding-code'),
-              note: btn.getAttribute('data-finding-title'),
-              fileName: payload.fileName || 'Input Manual'
-            });
-          });
-        });
-        if (byId('btnAddMissedLog')) byId('btnAddMissedLog').addEventListener('click', function () {
-          const note = (byId('inputMissedNote').value || '').trim();
-          if (!note) { showToast('Tulis catatan pola terlewat terlebih dahulu.', 'warn'); return; }
-          addPilotLogEntry({ verdict: 'Terlewat', ruleCode: 'R53+', note: note, fileName: payload.fileName || 'Input Manual' });
-          byId('inputMissedNote').value = '';
-        });
-      }
-
-      // =========================================================================
-      // 11. EKSEKUSI VERIFIKASI TUNGGAL
-      // =========================================================================
-      async function executeSingleVerification() {
-        const cpptText = (byId('cpptTextarea').value || '').trim();
-        const errBox = byId('verifyErrorAlert');
-        toggleEl('verifyErrorAlert', false);
-
-        if (!cpptText && uploadedAttachments.length === 0 && !lastUploadedPdfFile) {
-          errBox.textContent = 'Mohon unggah file PDF/foto atau tempel teks CPPT/Resume terlebih dahulu.';
-          errBox.classList.remove('hidden');
-          return;
-        }
-
-        const piiMaskMode = Boolean(byId('checkPiiMaskMode') && byId('checkPiiMaskMode').checked);
-        const apiKey = getEffectiveGeminiKey();
-        const model = getSelectedGeminiModel();
-
-        // Tambalan v4.1: Peringatan tegas bila berkas scan murni dijalankan ke Gemini saat Sensor PII aktif
-        const isPureScanNoText = lastUploadedIsScanned || (uploadedAttachments.length > 0 && (cpptText.length < 80 || /^\[Dokumen Foto\/Scan:/i.test(cpptText)));
-        if (apiKey && piiMaskMode && isPureScanNoText) {
-          errBox.textContent = 'Berkas ini adalah hasil scan gambar/foto tanpa teks digital memadai, sementara Mode Sensor PII sedang aktif (menahan pengiriman gambar/PDF ke Gemini). Matikan Mode Sensor PII (khusus Paid Tier) agar Gemini membaca scan, atau salin teks CPPT manual.';
-          errBox.classList.remove('hidden');
-          return;
-        }
-
-        const payload = {
-          service: byId('inputServiceType').value,
-          kelas: byId('inputClass').value,
-          diagUtama: (byId('inputDiagUtama').value || '').trim(),
-          diagSekunder: (byId('inputDiagSekunder').value || '').trim(),
-          prosedur: (byId('inputProsedur').value || '').trim(),
-          readmission: Boolean(byId('checkReadmission').checked),
-          cpptText: cpptText,
-          fileName: lastUploadedFileName || 'Input_Manual.txt',
-          numPages: lastUploadedPdfNumPages || splitTextIntoPages(cpptText).length
-        };
-
-        toggleEl('verifyEmptyState', false);
-        toggleEl('verifyResultArea', false);
-        toggleEl('verifyLoadingState', true);
-        byId('verifyLoadingText').textContent = apiKey ? ('Mengaudit berkas dengan ' + model + ' + 52 BAK...') : 'Menjalankan Parser Lintas-Halaman + 52 Aturan BAK...';
-
-        try {
-          // Tambalan v4.1: Jika PDF berasal dari Batch & Sensor PII mati, baca ulang base64 PDF pasien aktif
-          if (apiKey && !piiMaskMode && isNativePdfEnabled() && !lastUploadedPdfBase64 && lastUploadedPdfFile && lastUploadedPdfFile.size <= MAX_NATIVE_PDF_BYTES) {
-            try { lastUploadedPdfBase64 = await fileToBase64(lastUploadedPdfFile); } catch (e) {}
-          }
-          if (apiKey && !piiMaskMode && isVisionModeEnabled() && (!isNativePdfEnabled() || !lastUploadedPdfBase64) && uploadedAttachments.length === 0 && lastUploadedPdfFile) {
-            try { uploadedAttachments = await renderPdfPagesToImages(lastUploadedPdfFile, 8, 1.15, 0.68, lastUploadedPdfPageTexts); } catch (e) {}
-          }
-
-          const offlineRes = runOfflineVerification(payload);
-          let finalRes = offlineRes;
-
-          if (apiKey) {
-            try {
-              finalRes = await runGeminiVerification(payload, offlineRes, apiKey, model, piiMaskMode);
-            } catch (aiErr) {
-              errBox.textContent = aiErr.message + ' — Menampilkan hasil Mode Luring (Parser + 52 BAK).';
-              errBox.classList.remove('hidden');
-            }
-          }
-
-          renderVerifyResult(finalRes, payload);
-          saveToHistory(finalRes, payload);
-        } finally {
-          toggleEl('verifyLoadingState', false);
-        }
-      }
-
-      // =========================================================================
-      // 12. PREVIEW PDF KLIK-LONCAT (DENGAN CACHE REFERENCE V4.1)
-      // =========================================================================
-      async function renderPdfModalPage() {
-        if (!pdfModalDoc) return;
-        const page = await pdfModalDoc.getPage(pdfModalPage);
-        const vp = page.getViewport({ scale: pdfModalScale });
-        const canvas = byId('pdfPreviewCanvas');
-        canvas.width = vp.width;
-        canvas.height = vp.height;
-        await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
-        byId('pdfModalPageInfo').textContent = 'Hal. ' + pdfModalPage + ' / ' + pdfModalDoc.numPages;
-      }
-
-      async function openPdfPreviewAtPage(pageNum) {
-        if (!lastUploadedPdfFile || !window.pdfjsLib) {
-          showToast('File PDF asli tidak tersedia untuk preview.', 'warn');
-          return;
-        }
-        toggleEl('pdfPreviewModal', true);
-        byId('pdfModalTitle').textContent = 'Preview PDF: ' + lastUploadedFileName;
-        try {
-          // Tambalan v4.1: Cek referensi objek File agar file revisi bernama sama tidak pakai cache lama
-          if (!pdfModalDoc || pdfModalFileRef !== lastUploadedPdfFile || pdfModalFileName !== lastUploadedPdfFile.name) {
-            const ab = await lastUploadedPdfFile.arrayBuffer();
-            pdfModalDoc = await window.pdfjsLib.getDocument({ data: ab }).promise;
-            pdfModalFileName = lastUploadedPdfFile.name;
-            pdfModalFileRef = lastUploadedPdfFile;
-          }
-          pdfModalPage = Math.max(1, Math.min(pdfModalDoc.numPages, pageNum || 1));
-          await renderPdfModalPage();
-        } catch (e) {
-          showToast('Gagal merender halaman PDF.', 'err');
-        }
-      }
-
-      // =========================================================================
-      // 13. VERIFIKASI MASSAL (BATCH) + AUTO-PARSE + PRIORITAS RUPIAH + CSV
-      // =========================================================================
-      function buildBatchRecordFromText(title, text, fileMeta) {
-        const parsed = parseStructuredClaimData(text, fileMeta && fileMeta.pageTexts);
-        const autoKelas = parsed.klsHak ? ('Kelas ' + parsed.klsHak) : 'Kelas 3';
-        const autoService = /poli\s*tujuan\s*[:=]\s*igd|\bigd\b/i.test(text) ? 'IGD' : (/rawat\s*inap|kelas\s*rawat/i.test(text) ? 'Rawat Inap' : 'Rawat Jalan');
-        return {
-          id: 'B_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-          title: title,
-          fileName: (fileMeta && fileMeta.fileName) || title,
-          service: (fileMeta && fileMeta.service) || autoService,
-          kelas: (fileMeta && fileMeta.kelas) || autoKelas,
-          diagUtama: (fileMeta && fileMeta.diagUtama) || (parsed.icd10Found[0] || ''),
-          diagSekunder: (fileMeta && fileMeta.diagSekunder) || (parsed.icd10Found.slice(1, 3).join(', ') || ''),
-          prosedur: (fileMeta && fileMeta.prosedur) || (parsed.icd9Found.slice(0, 2).join(', ') || ''),
-          readmission: Boolean((fileMeta && fileMeta.readmission) || /readmisi|pulang\s*rawat\s*inap\s*\d+\s*hari\s*lalu/i.test(text)),
-          cpptText: text,
-          rawPdfFile: (fileMeta && fileMeta.rawPdfFile) || null,
-          numPages: (fileMeta && fileMeta.numPages) || splitTextIntoPages(text).length,
-          pageTexts: (fileMeta && fileMeta.pageTexts) || splitTextIntoPages(text),
-          isScanned: Boolean(fileMeta && fileMeta.isScanned)
-        };
-      }
-
-      function runBatchAudit() {
-        batchResults = batchRecords.map(function (rec) {
-          const res = runOfflineVerification(rec);
-          const nominal = res.parsed.grandTotal || 0;
-          const rupiahPriority = nominal * Math.max(1, res.riskScore);
-          const tier = res.riskScore >= 50 ? 'tinggi' : res.riskScore >= 20 ? 'sedang' : 'aman';
-          return { record: rec, result: res, nominal: nominal, rupiahPriority: rupiahPriority, tier: tier };
-        });
-        batchResults.sort(function (a, b) { return b.rupiahPriority - a.rupiahPriority || b.result.riskScore - a.result.riskScore; });
-        renderBatchUI();
-      }
-
-      function renderBatchUI() {
-        const total = batchResults.length;
-        const tinggi = batchResults.filter(function (x) { return x.tier === 'tinggi'; }).length;
-        const sedang = batchResults.filter(function (x) { return x.tier === 'sedang'; }).length;
-        const aman = batchResults.filter(function (x) { return x.tier === 'aman'; }).length;
-        const rupiahTertahan = batchResults.filter(function (x) { return x.tier !== 'aman'; }).reduce(function (acc, x) { return acc + x.nominal; }, 0);
-
-        toggleEl('btnExportBatchCsv', total > 0);
-        byId('batchSummaryCards').innerHTML =
-          '<div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200"><div class="text-[10px] font-bold text-slate-500">Total Berkas</div><div class="text-lg font-extrabold text-slate-900">' + total + '</div></div>' +
-          '<div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200"><div class="text-[10px] font-bold text-rose-700">Risiko Tinggi</div><div class="text-lg font-extrabold text-rose-800">' + tinggi + '</div></div>' +
-          '<div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200"><div class="text-[10px] font-bold text-amber-700">Waspada</div><div class="text-lg font-extrabold text-amber-800">' + sedang + '</div></div>' +
-          '<div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200"><div class="text-[10px] font-bold text-emerald-700">Siap Kirim</div><div class="text-lg font-extrabold text-emerald-800">' + aman + '</div></div>' +
-          '<div class="p-3.5 rounded-2xl bg-indigo-50 border border-indigo-200 col-span-2 lg:col-span-1"><div class="text-[10px] font-bold text-indigo-700">Rupiah Berisiko</div><div class="text-sm font-extrabold text-indigo-900">' + formatRupiah(rupiahTertahan) + '</div></div>';
-
-        const filtered = batchResults.filter(function (x) { return selectedBatchFilter === 'all' || x.tier === selectedBatchFilter; });
-        const listEl = byId('batchListContainer');
-        if (!filtered.length) {
-          listEl.innerHTML = '<div class="p-8 text-center text-xs text-slate-500 border border-dashed border-slate-300 rounded-2xl">Belum ada berkas pada filter ini. Unggah banyak PDF atau klik <strong>Muat 5 Pasien Uji</strong>.</div>';
-          return;
-        }
-        listEl.innerHTML = filtered.map(function (item) {
-          const r = item.result;
-          const rec = item.record;
-          const bCls = item.tier === 'tinggi' ? 'bg-rose-100 text-rose-800' : item.tier === 'sedang' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800';
-          const codes = r.findings.map(function (f) { return f.ruleCode; }).join(', ') || 'Aman';
-          return '<div class="p-4 rounded-2xl border border-slate-200 hover:border-teal-300 bg-white flex flex-wrap items-center justify-between gap-3">' +
-            '<div class="min-w-0 flex-1 space-y-1">' +
-              '<div class="flex flex-wrap items-center gap-2">' +
-                '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ' + bCls + '">Risiko ' + r.riskScore + '</span>' +
-                '<span class="text-xs font-extrabold text-slate-900 truncate">' + escapeHtml(rec.title) + '</span>' +
-              '</div>' +
-              '<div class="text-[11px] text-slate-600 flex flex-wrap gap-x-3 gap-y-0.5">' +
-                '<span>SEP: <strong class="font-mono-code">' + escapeHtml(r.parsed.seps[0] || '-') + '</strong></span>' +
-                '<span>' + escapeHtml(rec.service) + ' • ' + escapeHtml(rec.kelas) + '</span>' +
-                '<span>Tagihan: <strong>' + (item.nominal ? formatRupiah(item.nominal) : '-') + '</strong></span>' +
-                '<span>Temuan: <strong class="font-mono-code text-rose-700">' + escapeHtml(codes) + '</strong></span>' +
-              '</div>' +
-            '</div>' +
-            '<button type="button" data-batch-id="' + rec.id + '" class="btn-batch-inspect px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shrink-0">Bedah Detail</button>' +
-          '</div>';
-        }).join('');
-
-        listEl.querySelectorAll('.btn-batch-inspect').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            const id = btn.getAttribute('data-batch-id');
-            const found = batchResults.find(function (x) { return x.record.id === id; });
-            if (!found) return;
-            byId('inputServiceType').value = found.record.service;
-            byId('inputClass').value = found.record.kelas;
-            byId('inputDiagUtama').value = found.record.diagUtama;
-            byId('inputDiagSekunder').value = found.record.diagSekunder;
-            byId('inputProsedur').value = found.record.prosedur;
-            byId('checkReadmission').checked = Boolean(found.record.readmission);
-            byId('cpptTextarea').value = found.record.cpptText;
-            updateCharCount();
-            // Tambalan v4.1: Bersihkan seluruh lampiran Pasien A sebelum membuka Pasien B
-            resetAttachmentState({
-              rawPdfFile: found.record.rawPdfFile,
-              numPages: found.record.numPages,
-              pageTexts: found.record.pageTexts,
-              fileName: found.record.fileName,
-              isScanned: found.record.isScanned,
-              sourceTag: 'Dari Batch'
-            });
-            switchMainTab('verify');
-            renderVerifyResult(found.result, found.record);
-            showToast('Berkas "' + found.record.fileName + '" dibuka di Tab Verifikasi.');
-          });
-        });
-      }
-
-      function downloadCsv(filename, rows) {
-        const csv = '\uFEFF' + rows.map(function (r) {
-          return r.map(function (c) { return '"' + String(c == null ? '' : c).replace(/"/g, '""') + '"'; }).join(',');
-        }).join('\r\n');
-        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-      }
-
-      // =========================================================================
-      // 14. OPTIMASI CDI, 52 ATURAN BAK, 57 KASUS, RIWAYAT & LOG PILOT
-      // =========================================================================
-      function runCdiAnalysis() {
-        const txt = (byId('cdiTextarea').value || '').trim();
-        const box = byId('cdiResultBox');
-        if (!txt) { box.innerHTML = '<div class="p-3 rounded-xl bg-amber-50 text-xs text-amber-800">Tempel teks CPPT atau pilih contoh kasus CDI.</div>'; return; }
-        const checks = [
-          { code:'A41.9', name:'Sepsis', rx:/sofa|laktat|prokalsitonin|norepinefrin/i, q:'Mohon konfirmasi apakah kriteria Sepsis (A41.9) terpenuhi berdasarkan skor SOFA/laktat/vasopresor?' },
-          { code:'J96.0', name:'Gagal Napas Akut', rx:/pao2\s*<?\s*5\d|paco2\s*>?\s*[56]\d|spo2\s*8\d|intubasi|\bniv\b/i, q:'Apakah terdapat Gagal Napas Akut (J96.0) sesuai bukti AGD/hipoksemia berat?' },
-          { code:'N17.9', name:'Acute Kidney Injury (AKI)', rx:/kreatinin\s*[^\n]{0,12}[2-9]\.|oliguria|ureum\s*[89]\d/i, q:'Mohon klarifikasi adanya AKI (N17.9) berdasarkan lonjakan kreatinin & oliguria.' },
-          { code:'E87.6', name:'Hipokalemia', rx:/kalium\s*[^\n]{0,10}[12]\.\d|kcl/i, q:'Apakah Hipokalemia (E87.6) dapat ditegakkan sebagai diagnosis sekunder sesuai koreksi KCl?' },
-          { code:'E87.1', name:'Hiponatremia', rx:/natrium\s*[^\n]{0,10}1[12]\d|nacl\s*3%/i, q:'Mohon konfirmasi diagnosis Hiponatremia (E87.1) sesuai koreksi NaCl 3%.' },
-          { code:'E43', name:'Malnutrisi Berat', rx:/imt\s*1[345]|albumin\s*[12]\.\d|gizi\s*klinik/i, q:'Apakah Malnutrisi Berat (E43) terpenuhi berdasarkan IMT/albumin & asuhan gizi?' },
-          { code:'R57.x', name:'Syok Hipovolemik / Septik', rx:/td\s*[678]\d\/|akral\s*dingin|dopamin|vasopresor/i, q:'Mohon klarifikasi penegakan Syok (R57.1/R57.2) sesuai hipotensi & terapi vasopresor.' },
-          { code:'D64.9/D62', name:'Anemia Berat Transfusi', rx:/hb\s*[4567]\.\d|transfusi\s*prc/i, q:'Mohon cantumkan Anemia sekunder (D62/D64.9) karena pasien mendapat transfusi PRC.' },
-          { code:'J90/J81', name:'Efusi Pleura / Edema Paru', rx:/efusi\s*pleura|pungsi\s*pleura|bat[\-\s]*wing|edema\s*paru/i, q:'Mohon konfirmasi kode Efusi Pleura (J90) atau Edema Paru Akut (J81) sebagai sekunder.' },
-          { code:'E11.1', name:'Ketoasidosis Diabetik', rx:/keton|kussmaul|drip\s*insulin|ph\s*7\.[012]/i, q:'Apakah pasien memenuhi kriteria Ketoasidosis Diabetik (E11.1)?' },
-          { code:'R13', name:'Disfagia (Stroke)', rx:/disfagia|gangguan\s*menelan|\bngt\b/i, q:'Mohon konfirmasi kode sekunder Disfagia (R13) terkait pemasangan NGT.' },
-          { code:'D65/D69.6', name:'Koagulopati / Trombositopenia', rx:/trombosit\s*[^\n]{0,12}[123]\d\.?000|d[\-\s]*dimer|\bffp\b/i, q:'Mohon klarifikasi Trombositopenia (D69.6) atau Koagulopati/DIC (D65).' }
-        ];
-        const hits = checks.filter(function (c) { return c.rx.test(txt); });
-        if (!hits.length) {
-          box.innerHTML = '<div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">Tidak terdeteksi indikator undercoding utama pada teks ini.</div>';
-          return;
-        }
-        box.innerHTML = hits.map(function (h) {
-          return '<div class="p-3 rounded-xl bg-teal-50 border border-teal-200 space-y-1.5">' +
-            '<div class="flex items-center justify-between"><span class="text-xs font-extrabold text-teal-900">Peluang Kode: ' + h.code + ' — ' + h.name + '</span>' +
-            '<button type="button" data-cdi-q="' + escapeHtml(h.q) + '" class="btn-copy-cdi px-2 py-0.5 rounded bg-teal-600 text-white text-[10px] font-bold">Salin Query DPJP</button></div>' +
-            '<div class="text-[11px] text-teal-800">' + escapeHtml(h.q) + '</div>' +
-          '</div>';
-        }).join('');
-        box.querySelectorAll('.btn-copy-cdi').forEach(function (b) {
-          b.addEventListener('click', function () { copyToClipboard(b.getAttribute('data-cdi-q'), 'Query CDI DPJP'); });
-        });
-      }
-
-      function renderCdiSamples() {
-        const grid = byId('cdiSamplesGrid');
-        if (!grid) return;
-        grid.innerHTML = CDI_SAMPLES.map(function (c) {
-          return '<button type="button" data-cdi-id="' + c.id + '" class="btn-cdi-card text-left p-3 rounded-xl border border-slate-200 hover:border-teal-400 hover:bg-teal-50/40 transition-colors space-y-1">' +
-            '<div class="text-xs font-extrabold text-slate-900">' + escapeHtml(c.title) + '</div>' +
-            '<div class="text-[11px] text-slate-500">' + escapeHtml(c.hint) + '</div>' +
-          '</button>';
-        }).join('');
-        grid.querySelectorAll('.btn-cdi-card').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            const f = CDI_SAMPLES.find(function (x) { return x.id === btn.getAttribute('data-cdi-id'); });
-            if (f) { byId('cdiTextarea').value = f.text; runCdiAnalysis(); }
-          });
-        });
-      }
-
-      function loadSampleCaseToForm(id) {
-        const sc = SAMPLE_CASES.find(function (x) { return x.id === id; });
-        if (!sc) return;
-        byId('inputServiceType').value = sc.service;
-        byId('inputClass').value = sc.kelas;
-        byId('inputDiagUtama').value = sc.diagUtama;
-        byId('inputDiagSekunder').value = sc.diagSekunder;
-        byId('inputProsedur').value = sc.prosedur;
-        byId('checkReadmission').checked = Boolean(sc.readmission);
-        byId('cpptTextarea').value = sc.text;
-        updateCharCount();
-        resetAttachmentState({ fileName: sc.id.toUpperCase() + '_' + sc.badge + '.txt', numPages: splitTextIntoPages(sc.text).length, pageTexts: splitTextIntoPages(sc.text) });
-        switchMainTab('verify');
-        showToast('Kasus uji ' + sc.id.toUpperCase() + ' dimuat. Klik Verifikasi Klaim Sekarang.');
-      }
-
-      function renderRulesAndSamples() {
-        const q = normalizeText(byId('rulesSearchInput').value);
-        const cats = ['Semua', 'Koding', 'Klinis', 'Administrasi', 'Operasi', 'Farmasi', 'Kebidanan', 'Fragmentasi'];
-        const bar = byId('rulesCategoryBar');
-        bar.innerHTML = cats.map(function (c) {
-          const act = c === selectedRuleCategory;
-          return '<button type="button" data-rcat="' + c + '" class="btn-rcat px-3 py-1 rounded-full text-xs font-bold ' + (act ? 'bg-teal-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200') + '">' + c + '</button>';
-        }).join('');
-        bar.querySelectorAll('.btn-rcat').forEach(function (b) {
-          b.addEventListener('click', function () { selectedRuleCategory = b.getAttribute('data-rcat'); renderRulesAndSamples(); });
-        });
-
-        const grid = byId('rulesGrid');
-        if (activeRulesSubView === 'rules') {
-          const list = BPJS_RULES_DB.filter(function (r) {
-            return (selectedRuleCategory === 'Semua' || r.category === selectedRuleCategory) &&
-              (!q || normalizeText(r.code + ' ' + r.title + ' ' + r.desc).indexOf(q) >= 0);
-          });
-          grid.innerHTML = list.map(function (r) {
-            return '<div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/40 space-y-1.5">' +
-              '<div class="flex items-center justify-between"><span class="px-2 py-0.5 rounded bg-slate-900 text-white font-mono-code text-[10px] font-bold">' + r.code + '</span><span class="text-[10px] font-bold text-teal-700">' + r.category + '</span></div>' +
-              '<div class="text-xs font-extrabold text-slate-900">' + escapeHtml(r.title) + '</div>' +
-              '<div class="text-[11px] text-slate-600">' + escapeHtml(r.desc) + '</div>' +
-              '<div class="text-[11px] text-teal-800 font-semibold">Solusi: ' + escapeHtml(r.action) + '</div>' +
-            '</div>';
-          }).join('');
-        } else {
-          const list = SAMPLE_CASES.filter(function (s) {
-            return (selectedRuleCategory === 'Semua' || s.category === selectedRuleCategory) &&
-              (!q || normalizeText(s.id + ' ' + s.title + ' ' + s.text).indexOf(q) >= 0);
-          });
-          grid.innerHTML = list.map(function (s) {
-            return '<div class="p-3.5 rounded-2xl border border-slate-200 bg-white flex flex-col justify-between gap-2">' +
-              '<div class="space-y-1"><div class="flex items-center justify-between"><span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 text-[10px] font-bold">' + escapeHtml(s.badge) + '</span><span class="text-[10px] text-slate-500">' + escapeHtml(s.service) + '</span></div>' +
-              '<div class="text-xs font-extrabold text-slate-900">' + escapeHtml(s.title) + '</div></div>' +
-              '<button type="button" data-load-sample="' + s.id + '" class="btn-load-sample w-full py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold">Uji di Tab Verifikasi</button>' +
-            '</div>';
-          }).join('');
-          grid.querySelectorAll('.btn-load-sample').forEach(function (b) {
-            b.addEventListener('click', function () { loadSampleCaseToForm(b.getAttribute('data-load-sample')); });
-          });
-        }
-      }
-
-      // Riwayat
-      function loadHistoryFromStorage() {
-        try { verificationHistory = JSON.parse(safeStorage.getItem('mirvedika_history_v4') || '[]') || []; } catch (e) { verificationHistory = []; }
-        renderHistoryList();
-      }
-      function saveToHistory(result, payload) {
-        verificationHistory.unshift({
-          id: 'H_' + Date.now(),
-          timestamp: new Date().toLocaleString('id-ID'),
-          auditor: currentAuditorName,
-          result: result,
-          payload: payload
-        });
-        verificationHistory = verificationHistory.slice(0, 40);
-        try { safeStorage.setItem('mirvedika_history_v4', JSON.stringify(verificationHistory)); } catch (e) {}
-        renderHistoryList();
-      }
-      function renderHistoryList() {
-        if (byId('historyCountBadge')) byId('historyCountBadge').textContent = String(verificationHistory.length);
-        const box = byId('historyListContainer');
-        if (!box) return;
-        if (!verificationHistory.length) {
-          box.innerHTML = '<div class="p-8 text-center text-xs text-slate-500 border border-dashed border-slate-300 rounded-2xl">Belum ada riwayat verifikasi tersimpan.</div>';
-          return;
-        }
-        box.innerHTML = verificationHistory.map(function (h) {
-          const isHigh = h.result.riskScore >= 50;
-          const bCls = isHigh ? 'bg-rose-100 text-rose-800' : h.result.riskScore >= 20 ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800';
-          return '<div class="p-3.5 rounded-2xl border border-slate-200 flex flex-wrap items-center justify-between gap-3">' +
-            '<div class="space-y-0.5">' +
-              '<div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ' + bCls + '">Risiko ' + h.result.riskScore + '</span><span class="text-xs font-extrabold text-slate-900">' + escapeHtml(h.payload.fileName || 'Manual') + '</span></div>' +
-              '<div class="text-[11px] text-slate-500">' + escapeHtml(h.timestamp) + ' • Pemeriksa: ' + escapeHtml(h.auditor) + ' • ' + h.result.findings.length + ' temuan</div>' +
-            '</div>' +
-            '<button type="button" data-hist-id="' + h.id + '" class="btn-open-hist px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">Lihat Hasil</button>' +
-          '</div>';
-        }).join('');
-        box.querySelectorAll('.btn-open-hist').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            const found = verificationHistory.find(function (x) { return x.id === btn.getAttribute('data-hist-id'); });
-            if (!found) return;
-            byId('inputServiceType').value = found.payload.service || 'Rawat Inap';
-            byId('inputClass').value = found.payload.kelas || 'Kelas 3';
-            byId('inputDiagUtama').value = found.payload.diagUtama || '';
-            byId('inputDiagSekunder').value = found.payload.diagSekunder || '';
-            byId('inputProsedur').value = found.payload.prosedur || '';
-            byId('checkReadmission').checked = Boolean(found.payload.readmission);
-            byId('cpptTextarea').value = found.payload.cpptText || '';
-            updateCharCount();
-            // Tambalan v4.1: Bersihkan PDF lama saat membuka berkas dari Riwayat
-            resetAttachmentState({ fileName: found.payload.fileName, numPages: found.payload.numPages, pageTexts: splitTextIntoPages(found.payload.cpptText) });
-            switchMainTab('verify');
-            renderVerifyResult(found.result, found.payload);
-          });
-        });
-      }
-
-      // Log Kalibrasi Pilot
-      function loadPilotLogs() {
-        try { pilotLogs = JSON.parse(safeStorage.getItem('mirvedika_pilot_logs') || '[]') || []; } catch (e) { pilotLogs = []; }
-        if (byId('pilotLogCountBadge')) byId('pilotLogCountBadge').textContent = String(pilotLogs.length);
-      }
-      function addPilotLogEntry(entry) {
-        pilotLogs.unshift({
-          timestamp: new Date().toLocaleString('id-ID'),
-          auditor: currentAuditorName,
-          verdict: entry.verdict,
-          ruleCode: entry.ruleCode,
-          note: entry.note,
-          fileName: entry.fileName
-        });
-        safeStorage.setItem('mirvedika_pilot_logs', JSON.stringify(pilotLogs));
-        if (byId('pilotLogCountBadge')) byId('pilotLogCountBadge').textContent = String(pilotLogs.length);
-        showToast('Kalibrasi "' + entry.verdict + '" (' + entry.ruleCode + ') dicatat ke Log Uji Coba.');
-      }
-      function renderPilotModal() {
-        const tepat = pilotLogs.filter(function (x) { return x.verdict === 'Tepat'; }).length;
-        const salah = pilotLogs.filter(function (x) { return x.verdict === 'Salah Deteksi'; }).length;
-        const lewat = pilotLogs.filter(function (x) { return x.verdict === 'Terlewat'; }).length;
-        const prec = (tepat + salah) > 0 ? Math.round((tepat / (tepat + salah)) * 100) + '%' : '-';
-        byId('pilotStatsGrid').innerHTML =
-          '<div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200"><div class="text-[10px] font-bold text-emerald-700">Temuan Tepat</div><div class="text-lg font-extrabold text-emerald-900">' + tepat + '</div></div>' +
-          '<div class="p-3 rounded-2xl bg-rose-50 border border-rose-200"><div class="text-[10px] font-bold text-rose-700">Salah Deteksi</div><div class="text-lg font-extrabold text-rose-900">' + salah + '</div></div>' +
-          '<div class="p-3 rounded-2xl bg-amber-50 border border-amber-200"><div class="text-[10px] font-bold text-amber-700">Terlewat (R53+)</div><div class="text-lg font-extrabold text-amber-900">' + lewat + '</div></div>' +
-          '<div class="p-3 rounded-2xl bg-indigo-50 border border-indigo-200"><div class="text-[10px] font-bold text-indigo-700">Presisi Uji Coba</div><div class="text-lg font-extrabold text-indigo-900">' + prec + '</div></div>';
-        byId('pilotLogTableWrap').innerHTML = pilotLogs.length === 0
-          ? '<div class="p-6 text-center text-xs text-slate-500 border border-dashed border-slate-300 rounded-2xl">Belum ada catatan kalibrasi. Klik tombol <strong>✓ Tepat</strong> atau <strong>✕ Salah</strong> pada temuan saat audit.</div>'
-          : pilotLogs.map(function (p) {
-              const cls = p.verdict === 'Tepat' ? 'bg-emerald-100 text-emerald-800' : p.verdict === 'Salah Deteksi' ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800';
-              return '<div class="p-3 rounded-xl border border-slate-200 flex items-start justify-between gap-2 text-xs">' +
-                '<div><span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ' + cls + '">' + escapeHtml(p.verdict) + '</span> ' +
-                '<strong class="font-mono-code ml-1">' + escapeHtml(p.ruleCode) + '</strong> — ' + escapeHtml(p.note) +
-                '<div class="text-[10px] text-slate-500 mt-0.5">' + escapeHtml(p.timestamp) + ' • ' + escapeHtml(p.fileName) + ' • ' + escapeHtml(p.auditor) + '</div></div>' +
-              '</div>';
-            }).join('');
-      }
-
-      // =========================================================================
-      // 15. NAVIGASI, MODAL API KEY & EVENT LISTENERS
-      // =========================================================================
-      function updateCharCount() {
-        const len = (byId('cpptTextarea').value || '').length;
-        if (byId('charCountDisplay')) byId('charCountDisplay').textContent = len.toLocaleString('id-ID') + ' karakter';
-      }
-
-      function switchMainTab(tabName) {
-        document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.add('hidden'); });
-        const target = byId('tab-' + tabName);
-        if (target) target.classList.remove('hidden');
-        document.querySelectorAll('.nav-tab-btn').forEach(function (b) {
-          const isAct = b.getAttribute('data-tab') === tabName;
-          b.classList.toggle('tab-btn-active', isAct);
-          b.classList.toggle('tab-btn-idle', !isAct);
-        });
-      }
-
-      function openApiKeyModal() {
-        byId('inputApiKey').value = getEffectiveGeminiKey();
-        byId('selectGeminiModel').value = getSelectedGeminiModel();
-        byId('checkSessionOnlyKey').checked = !safeStorage.getItem('mirvedika_api_key');
-        byId('checkNativePdfMode').checked = isNativePdfEnabled();
-        byId('checkVisionFallback').checked = isVisionModeEnabled();
-        toggleEl('apiTestStatusBox', false);
-        toggleEl('apiKeyModal', true);
-      }
-
-      document.addEventListener('DOMContentLoaded', function () {
-        byId('loginAuditorName').value = safeStorage.getItem('mirvedika_last_auditor') || 'Administrator Case Mix';
-        refreshApiStatusBadge();
-        loadHistoryFromStorage();
-        loadPilotLogs();
-        renderCdiSamples();
-        renderRulesAndSamples();
-        renderBatchUI();
-
-        // Login
-        byId('loginForm').addEventListener('submit', function (e) {
-          e.preventDefault();
-          const u = (byId('loginUser').value || '').trim();
-          const p = (byId('loginPass').value || '').trim();
-          const aud = (byId('loginAuditorName').value || '').trim() || 'Administrator Case Mix';
-          if (u === 'admin' && p === 'admin') {
-            currentAuditorName = aud;
-            safeStorage.setItem('mirvedika_last_auditor', aud);
-            byId('headerAuditorName').textContent = aud;
-            toggleEl('loginScreen', false);
-            toggleEl('appShell', true);
-            toggleEl('loginError', false);
-            showToast('Selamat bertugas, ' + aud + '!');
-          } else {
-            byId('loginError').textContent = 'Username atau password salah. Gunakan admin / admin.';
-            toggleEl('loginError', true);
-          }
-        });
-
-        byId('btnLogout').addEventListener('click', function () {
-          toggleEl('appShell', false);
-          toggleEl('loginScreen', true);
-        });
-
-        // Navigasi Tab
-        document.querySelectorAll('.nav-tab-btn').forEach(function (btn) {
-          btn.addEventListener('click', function () { switchMainTab(btn.getAttribute('data-tab')); });
-        });
-
-        // Upload File Tab 1
-        const dropZone = byId('dropZone');
-        const fileInput = byId('fileUploadInput');
-        dropZone.addEventListener('click', function () { fileInput.click(); });
-        dropZone.addEventListener('dragover', function (e) { e.preventDefault(); dropZone.classList.add('border-teal-500', 'bg-teal-50/40'); });
-        dropZone.addEventListener('dragleave', function () { dropZone.classList.remove('border-teal-500', 'bg-teal-50/40'); });
-        dropZone.addEventListener('drop', function (e) {
-          e.preventDefault();
-          dropZone.classList.remove('border-teal-500', 'bg-teal-50/40');
-          if (e.dataTransfer.files && e.dataTransfer.files[0]) handleSingleUpload(e.dataTransfer.files[0]);
-        });
-        fileInput.addEventListener('change', function () {
-          if (this.files && this.files[0]) handleSingleUpload(this.files[0]);
-        });
-
-        async function handleSingleUpload(file) {
-          try {
-            showToast('Membaca berkas "' + file.name + '"...');
-            const proc = await processSingleFile(file);
-            const parsed = parseStructuredClaimData(proc.text, proc.pageTexts);
-            byId('cpptTextarea').value = proc.text;
-            if (parsed.klsHak) byId('inputClass').value = 'Kelas ' + parsed.klsHak;
-            if (parsed.icd10Found[0] && !byId('inputDiagUtama').value) byId('inputDiagUtama').value = parsed.icd10Found[0];
-            if (parsed.icd9Found[0] && !byId('inputProsedur').value) byId('inputProsedur').value = parsed.icd9Found.slice(0, 2).join(', ');
-            updateCharCount();
-            resetAttachmentState({
-              rawPdfFile: proc.rawPdfFile,
-              pdfBase64: proc.pdfBase64,
-              attachments: proc.attachments,
-              numPages: proc.numPages,
-              pageTexts: proc.pageTexts,
-              fileName: proc.fileName,
-              isScanned: proc.isScanned,
-              keepFileInput: true
-            });
-            showToast('Berkas berhasil diekstrak (' + proc.numPages + ' halaman).');
-          } catch (err) {
-            showToast('Gagal membaca file: ' + err.message, 'err');
-          }
-        }
-
-        byId('btnClearFile').addEventListener('click', function () { resetAttachmentState(); showToast('Lampiran file dihapus.'); });
-        byId('btnPreviewUploadedPdf').addEventListener('click', function () { openPdfPreviewAtPage(1); });
-        byId('btnResetVerify').addEventListener('click', function () {
-          byId('cpptTextarea').value = '';
-          byId('inputDiagUtama').value = '';
-          byId('inputDiagSekunder').value = '';
-          byId('inputProsedur').value = '';
-          byId('checkReadmission').checked = false;
-          updateCharCount();
-          resetAttachmentState();
-          toggleEl('verifyResultArea', false);
-          toggleEl('verifyEmptyState', true);
-          showToast('Formulir verifikasi dibersihkan.');
-        });
-
-        byId('cpptTextarea').addEventListener('input', updateCharCount);
-        byId('checkPiiMaskMode').addEventListener('change', function () {
-          if (lastUploadedIsScanned) resetAttachmentState({
-            rawPdfFile: lastUploadedPdfFile, pdfBase64: lastUploadedPdfBase64, attachments: uploadedAttachments,
-            numPages: lastUploadedPdfNumPages, pageTexts: lastUploadedPdfPageTexts, fileName: lastUploadedFileName,
-            isScanned: lastUploadedIsScanned, keepFileInput: true
-          });
-        });
-
-        byId('btnMaskPiiNow').addEventListener('click', function () {
-          const cur = byId('cpptTextarea').value || '';
-          if (!cur.trim()) { showToast('Teks masih kosong.', 'warn'); return; }
-          if (!cachedOriginalRawText) cachedOriginalRawText = cur;
-          const res = deidentifyClaimText(cur);
-          byId('cpptTextarea').value = res.maskedText;
-          updateCharCount();
-          toggleEl('btnRestoreRawText', true);
-          const b = byId('piiMaskStatusBanner');
-          b.textContent = 'PII disamarkan: ' + res.counts.names + ' nama, ' + res.counts.rms + ' RM, ' + res.counts.seps + ' SEP, ' + res.counts.dobs + ' Tgl Lahir, ' + res.counts.dpjps + ' DPJP.';
-          b.classList.remove('hidden');
-        });
-        byId('btnRestoreRawText').addEventListener('click', function () {
-          if (cachedOriginalRawText) {
-            byId('cpptTextarea').value = cachedOriginalRawText;
-            cachedOriginalRawText = '';
-            updateCharCount();
-            toggleEl('btnRestoreRawText', false);
-            toggleEl('piiMaskStatusBanner', false);
-            showToast('Teks asli dipulihkan.');
-          }
-        });
-
-        document.querySelectorAll('.btn-quick-sample').forEach(function (b) {
-          b.addEventListener('click', function () { loadSampleCaseToForm(b.getAttribute('data-quick-sample')); });
-        });
-        byId('btnRunVerify').addEventListener('click', executeSingleVerification);
-        byId('btnSaveBaseline').addEventListener('click', function () {
-          if (!lastVerifyResult) { showToast('Jalankan verifikasi dulu sebelum menyimpan baseline.', 'warn'); return; }
-          revisionBaseline = { count: lastVerifyResult.findings.length, riskScore: lastVerifyResult.riskScore };
-          renderVerifyResult(lastVerifyResult, lastVerifyPayload);
-          showToast('Baseline revisi disimpan (' + revisionBaseline.count + ' temuan).');
-        });
-
-        // Batch Tab
-        byId('batchFileInput').addEventListener('change', async function () {
-          const files = Array.from(this.files || []);
-          if (!files.length) return;
-          showToast('Memproses ' + files.length + ' file secara massal...');
-          for (let i = 0; i < files.length; i++) {
-            try {
-              const p = await processSingleFile(files[i]);
-              batchRecords.push(buildBatchRecordFromText(p.fileName, p.text, p));
-            } catch (e) {}
-          }
-          this.value = '';
-          runBatchAudit();
-          showToast('Selesai mengaudit ' + batchRecords.length + ' berkas.');
-        });
-        byId('btnLoadBatchSamples').addEventListener('click', function () {
-          const ids = ['s03', 's17', 's48', 's54', 's55', 's56', 's57'];
-          batchRecords = ids.map(function (id) {
-            const sc = SAMPLE_CASES.find(function (x) { return x.id === id; });
-            return buildBatchRecordFromText(sc.title, sc.text, sc);
-          });
-          runBatchAudit();
-          showToast('7 pasien uji dimuat dan diurutkan berdasarkan prioritas risiko rupiah.');
-        });
-        byId('btnClearBatch').addEventListener('click', function () { batchRecords = []; batchResults = []; renderBatchUI(); });
-        byId('btnExportBatchCsv').addEventListener('click', function () {
-          const rows = [['Nama Berkas', 'No. SEP', 'Layanan', 'Kelas', 'Estimasi Tagihan', 'Skor Risiko', 'Status', 'Aturan Terlanggar', 'Pemeriksa']];
-          batchResults.forEach(function (x) {
-            rows.push([
-              x.record.fileName, x.result.parsed.seps[0] || '-', x.record.service, x.record.kelas,
-              x.nominal, x.result.riskScore, x.result.status,
-              x.result.findings.map(function (f) { return f.ruleCode; }).join('; '), currentAuditorName
-            ]);
-          });
-          downloadCsv('rekap_batch_mirvedika.csv', rows);
-          showToast('Rekap Batch CSV berhasil diunduh.');
-        });
-        document.querySelectorAll('.batch-filter-btn').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            selectedBatchFilter = btn.getAttribute('data-bfilter');
-            renderBatchUI();
-          });
-        });
-
-        // CDI Tab
-        byId('btnRunCdi').addEventListener('click', runCdiAnalysis);
-        byId('btnClearCdi').addEventListener('click', function () { byId('cdiTextarea').value = ''; byId('cdiResultBox').innerHTML = ''; });
-
-        // Rules & Samples Tab
-        byId('btnSubRules').addEventListener('click', function () {
-          activeRulesSubView = 'rules';
-          byId('btnSubRules').className = 'px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold';
-          byId('btnSubSamples').className = 'px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold';
-          renderRulesAndSamples();
-        });
-        byId('btnSubSamples').addEventListener('click', function () {
-          activeRulesSubView = 'samples';
-          byId('btnSubSamples').className = 'px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold';
-          byId('btnSubRules').className = 'px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold';
-          renderRulesAndSamples();
-        });
-        byId('rulesSearchInput').addEventListener('input', renderRulesAndSamples);
-
-        // History Tab
-        byId('btnClearHistory').addEventListener('click', function () {
-          verificationHistory = [];
-          safeStorage.removeItem('mirvedika_history_v4');
-          renderHistoryList();
-          showToast('Seluruh riwayat verifikasi telah dibersihkan.');
-        });
-
-        // Modal API Key
-        byId('btnApiKeyStatus').addEventListener('click', openApiKeyModal);
-        byId('btnCloseApiModal').addEventListener('click', function () { toggleEl('apiKeyModal', false); });
-        byId('btnToggleApiVis').addEventListener('click', function () {
-          const inp = byId('inputApiKey');
-          inp.type = inp.type === 'password' ? 'text' : 'password';
-        });
-        byId('btnSaveApiKey').addEventListener('click', function () {
-          const k = (byId('inputApiKey').value || '').trim();
-          const m = byId('selectGeminiModel').value;
-          const sessionOnly = byId('checkSessionOnlyKey').checked;
-          safeStorage.setItem('mirvedika_gemini_model', m);
-          safeStorage.setItem('mirvedika_native_pdf', String(byId('checkNativePdfMode').checked));
-          safeStorage.setItem('mirvedika_vision_fallback', String(byId('checkVisionFallback').checked));
-          safeStorage.removeItem('mirvedika_api_key');
-          safeSession.removeItem('mirvedika_api_key');
-          if (k) {
-            if (sessionOnly) safeSession.setItem('mirvedika_api_key', k);
-            else safeStorage.setItem('mirvedika_api_key', k);
-          }
-          refreshApiStatusBadge();
-          toggleEl('apiKeyModal', false);
-          showToast(k ? ('API Key disimpan (' + (sessionOnly ? 'hanya sesi ini' : 'permanen') + ') • Model: ' + m) : 'Beralih ke Mode Luring (Parser + 52 BAK).');
-        });
-        byId('btnDeleteApiKey').addEventListener('click', function () {
-          safeStorage.removeItem('mirvedika_api_key');
-          safeSession.removeItem('mirvedika_api_key');
-          byId('inputApiKey').value = '';
-          refreshApiStatusBadge();
-          showToast('API Key dihapus dari browser.');
-        });
-        byId('btnTestApiKey').addEventListener('click', async function () {
-          const k = (byId('inputApiKey').value || '').trim();
-          const m = byId('selectGeminiModel').value;
-          const box = byId('apiTestStatusBox');
-          box.classList.remove('hidden');
-          if (!k) {
-            box.className = 'p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-900';
-            box.textContent = 'Masukkan API Key terlebih dahulu sebelum tes koneksi.';
-            return;
-          }
-          box.className = 'p-3 rounded-xl bg-slate-100 text-xs font-semibold text-slate-700';
-          box.textContent = 'Menguji koneksi ke ' + m + '...';
-          try {
-            const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(m) + ':generateContent?key=' + encodeURIComponent(k), {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ contents: [{ parts: [{ text: 'Balas: OK' }] }] })
-            });
-            if (r.ok) {
-              box.className = 'p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800';
-              box.textContent = 'Terhubung ✓ Model ' + m + ' siap digunakan!';
-            } else {
-              let msg = 'HTTP ' + r.status;
-              try { const j = await r.json(); msg = (j.error && j.error.message) || msg; } catch (e) {}
-              box.className = 'p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-bold text-rose-800';
-              box.textContent = 'Gagal (' + r.status + '): ' + msg;
-            }
-          } catch (e) {
-            box.className = 'p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-bold text-rose-800';
-            box.textContent = 'Gagal menghubungi server Google Gemini (periksa internet/firewall RS).';
-          }
-        });
-
-        // Modal PDF Preview
-        byId('btnClosePdfModal').addEventListener('click', function () { toggleEl('pdfPreviewModal', false); });
-        byId('btnPdfPrev').addEventListener('click', function () { if (pdfModalDoc && pdfModalPage > 1) { pdfModalPage--; renderPdfModalPage(); } });
-        byId('btnPdfNext').addEventListener('click', function () { if (pdfModalDoc && pdfModalPage < pdfModalDoc.numPages) { pdfModalPage++; renderPdfModalPage(); } });
-        byId('btnPdfZoomIn').addEventListener('click', function () { pdfModalScale = Math.min(2.5, pdfModalScale + 0.25); renderPdfModalPage(); });
-        byId('btnPdfZoomOut').addEventListener('click', function () { pdfModalScale = Math.max(0.75, pdfModalScale - 0.25); renderPdfModalPage(); });
-
-        // Modal Pilot Log
-        byId('btnOpenPilotLogModal').addEventListener('click', function () { resetPilotArmed = false; byId('btnResetPilotLog').textContent = 'Reset Semua Log'; renderPilotModal(); toggleEl('pilotLogModal', true); });
-        byId('btnClosePilotModal').addEventListener('click', function () { toggleEl('pilotLogModal', false); });
-        byId('btnResetPilotLog').addEventListener('click', function () {
-          if (!resetPilotArmed) {
-            resetPilotArmed = true;
-            this.textContent = 'Klik sekali lagi untuk hapus';
-            return;
-          }
-          pilotLogs = [];
-          safeStorage.removeItem('mirvedika_pilot_logs');
-          if (byId('pilotLogCountBadge')) byId('pilotLogCountBadge').textContent = '0';
-          resetPilotArmed = false;
-          this.textContent = 'Reset Semua Log';
-          renderPilotModal();
-          showToast('Log uji coba direset.');
-        });
-        byId('btnCopyPilotSummary').addEventListener('click', function () {
-          const tepat = pilotLogs.filter(function (x) { return x.verdict === 'Tepat'; }).length;
-          const salah = pilotLogs.filter(function (x) { return x.verdict === 'Salah Deteksi'; }).length;
-          const lewat = pilotLogs.filter(function (x) { return x.verdict === 'Terlewat'; }).length;
-          const prec = (tepat + salah) > 0 ? Math.round((tepat / (tepat + salah)) * 100) + '%' : '-';
-          const txt = 'Ringkasan Uji Coba MirVEDIKA Pro (' + new Date().toLocaleDateString('id-ID') + '):\n- Temuan Tepat: ' + tepat + '\n- Salah Deteksi: ' + salah + '\n- Pola Terlewat (Usulan R53+): ' + lewat + '\n- Presisi Deteksi: ' + prec;
-          copyToClipboard(txt, 'Ringkasan Pilot Manajemen');
-        });
-        byId('btnExportPilotCsv').addEventListener('click', function () {
-          const rows = [['Waktu', 'Pemeriksa', 'Berkas', 'Penilaian', 'Kode Aturan', 'Catatan']];
-          pilotLogs.forEach(function (p) { rows.push([p.timestamp, p.auditor, p.fileName, p.verdict, p.ruleCode, p.note]); });
-          downloadCsv('log_kalibrasi_pilot_mirvedika.csv', rows);
-          showToast('CSV Log Uji Coba berhasil diunduh.');
-        });
-
-        document.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape') {
-            toggleEl('apiKeyModal', false);
-            toggleEl('pdfPreviewModal', false);
-            toggleEl('pilotLogModal', false);
-          }
-        });
-      });
-    })();
-  </script>
+  <!-- ==================== MODAL ADMIN RS (MANAJEMEN USER & AUDIT TRAIL) ==================== -->
+  <div id="adminModal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">Panel Admin Intranet RS (RBAC &amp; Audit Trail)</h3>
+          <p class="text-xs text-slate-500">Kelola akun tim Case Mix, Koder, DPJP, serta pantau log keamanan terpusat.</p>
+        </div>
+        <button type="button" id="btnCloseAdminModal" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 font-bold">✕</button>
+      </div>
+      <div class="p-6 overflow-y-auto custom-scroll space-y-6">
+        <form id="adminCreateUserForm" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+          <div class="text-xs font-extrabold text-slate-900">+ Tambah Pengguna Baru</div>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+            <input id="adminNewUsername" type="text" required placeholder="username" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
+            <input id="adminNewFullName" type="text" required placeholder="Nama Lengkap" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
+            <select id="adminNewRole" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white font-semibold">
+              <option value="verifikator">Verifikator</option>
+              <option value="koder">Koder RS</option>
+              <option value="dpjp">DPJP</option>
+              <option value="admin">Admin RS</option>
+            </select>
+            <input id="adminNewPassword" type="password" required minlength="8" placeholder="Password (min 8)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
+          </div>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold">Buat Akun</button>
+        </form>
+
+        <div class="space-y-2">
+          <div class="text-xs font-extrabold text-slate-900">Daftar Pengguna Aktif</div>
+          <div id="adminUsersList" class="space-y-2"></div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-xs font-extrabold text-slate-900">Audit Trail Keamanan &amp; Aktivitas Terbaru</div>
+          <div id="adminAuditTrailList" class="space-y-1.5 max-h-60 overflow-y-auto custom-scroll"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
 </body>
 </html>
