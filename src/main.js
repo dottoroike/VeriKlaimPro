@@ -629,7 +629,13 @@ function loadSampleCaseToForm(id) {
 }
 
 function renderRulesAndSamples() {
-  const q = normalizeText(byId('rulesSearchInput').value);
+  const searchEl = byId('rulesSearchInput');
+  if (searchEl && searchEl.hasAttribute('readonly') && searchEl.value) {
+    searchEl.value = '';
+  }
+  const q = normalizeText(searchEl ? searchEl.value : '');
+  toggleEl('btnClearRulesSearch', Boolean(q));
+
   const bar = byId('rulesCategoryBar');
   bar.innerHTML = RULE_CATEGORIES.map((c) => {
     const act = c === selectedRuleCategory;
@@ -640,31 +646,38 @@ function renderRulesAndSamples() {
   });
 
   const grid = byId('rulesGrid');
+  const countInfo = byId('rulesCountInfo');
   if (activeRulesSubView === 'rules') {
     const list = BPJS_RULES_DB.filter((r) =>
       (selectedRuleCategory === 'Semua' || r.category === selectedRuleCategory) &&
-      (!q || normalizeText(`${r.code} ${r.title} ${r.desc}`).includes(q))
+      (!q || normalizeText(`${r.code} ${r.title} ${r.desc} ${r.category}`).includes(q))
     );
-    grid.innerHTML = list.map((r) =>
-      '<div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/40 space-y-1.5">' +
-      `<div class="flex items-center justify-between"><span class="px-2 py-0.5 rounded bg-slate-900 text-white font-mono-code text-[10px] font-bold">${r.code}</span><span class="text-[10px] font-bold text-teal-700">${r.category} • ${r.severity}</span></div>` +
-      `<div class="text-xs font-extrabold text-slate-900">${escapeHtml(r.title)}</div>` +
-      `<div class="text-[11px] text-slate-600">${escapeHtml(r.desc)}</div>` +
-      `<div class="text-[11px] text-teal-800 font-semibold">Solusi: ${escapeHtml(r.action)}</div>` +
-      '</div>'
-    ).join('');
+    if (countInfo) countInfo.textContent = `Menampilkan ${list.length} dari ${BPJS_RULES_DB.length} aturan BAK`;
+    grid.innerHTML = list.length === 0
+      ? '<div class="col-span-full p-6 text-center text-xs text-slate-500 border border-dashed border-slate-300 rounded-2xl">Tidak ada aturan yang cocok dengan pencarian tersebut.</div>'
+      : list.map((r) =>
+        '<div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/40 space-y-1.5">' +
+        `<div class="flex items-center justify-between"><span class="px-2 py-0.5 rounded bg-slate-900 text-white font-mono-code text-[10px] font-bold">${r.code}</span><span class="text-[10px] font-bold text-teal-700">${r.category} • ${r.severity}</span></div>` +
+        `<div class="text-xs font-extrabold text-slate-900">${escapeHtml(r.title)}</div>` +
+        `<div class="text-[11px] text-slate-600">${escapeHtml(r.desc)}</div>` +
+        `<div class="text-[11px] text-teal-800 font-semibold">Solusi: ${escapeHtml(r.action)}</div>` +
+        '</div>'
+      ).join('');
   } else {
     const list = SAMPLE_CASES.filter((s) =>
       (selectedRuleCategory === 'Semua' || s.category === selectedRuleCategory) &&
-      (!q || normalizeText(`${s.id} ${s.title} ${s.text}`).includes(q))
+      (!q || normalizeText(`${s.id} ${s.title} ${s.text} ${s.category}`).includes(q))
     );
-    grid.innerHTML = list.map((s) =>
-      '<div class="p-3.5 rounded-2xl border border-slate-200 bg-white flex flex-col justify-between gap-2">' +
-      `<div class="space-y-1"><div class="flex items-center justify-between"><span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 text-[10px] font-bold">${escapeHtml(s.badge)}</span><span class="text-[10px] text-slate-500">${escapeHtml(s.service)}</span></div>` +
-      `<div class="text-xs font-extrabold text-slate-900">${escapeHtml(s.title)}</div></div>` +
-      `<button type="button" data-load-sample="${s.id}" class="btn-load-sample w-full py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold">Uji di Tab Verifikasi</button>` +
-      '</div>'
-    ).join('');
+    if (countInfo) countInfo.textContent = `Menampilkan ${list.length} dari ${SAMPLE_CASES.length} kasus uji`;
+    grid.innerHTML = list.length === 0
+      ? '<div class="col-span-full p-6 text-center text-xs text-slate-500 border border-dashed border-slate-300 rounded-2xl">Tidak ada kasus uji yang cocok dengan pencarian tersebut.</div>'
+      : list.map((s) =>
+        '<div class="p-3.5 rounded-2xl border border-slate-200 bg-white flex flex-col justify-between gap-2">' +
+        `<div class="space-y-1"><div class="flex items-center justify-between"><span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 text-[10px] font-bold">${escapeHtml(s.badge)}</span><span class="text-[10px] text-slate-500">${escapeHtml(s.service)}</span></div>` +
+        `<div class="text-xs font-extrabold text-slate-900">${escapeHtml(s.title)}</div></div>` +
+        `<button type="button" data-load-sample="${s.id}" class="btn-load-sample w-full py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold">Uji di Tab Verifikasi</button>` +
+        '</div>'
+      ).join('');
     grid.querySelectorAll('.btn-load-sample').forEach((b) => {
       b.addEventListener('click', () => loadSampleCaseToForm(b.getAttribute('data-load-sample')));
     });
@@ -850,6 +863,7 @@ function switchMainTab(tabName) {
     b.classList.toggle('tab-btn-active', isAct);
     b.classList.toggle('tab-btn-idle', !isAct);
   });
+  if (tabName === 'rules') renderRulesAndSamples();
 }
 
 function openApiKeyModal() {
@@ -1185,7 +1199,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     byId('btnSubRules').className = 'px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold';
     renderRulesAndSamples();
   });
-  byId('rulesSearchInput').addEventListener('input', renderRulesAndSamples);
+  const rulesSearchEl = byId('rulesSearchInput');
+  const unlockRulesSearch = () => { rulesSearchEl.removeAttribute('readonly'); };
+  rulesSearchEl.addEventListener('focus', unlockRulesSearch);
+  rulesSearchEl.addEventListener('mousedown', unlockRulesSearch);
+  rulesSearchEl.addEventListener('input', renderRulesAndSamples);
+  byId('btnClearRulesSearch').addEventListener('click', () => {
+    rulesSearchEl.value = '';
+    renderRulesAndSamples();
+  });
 
   // History Tab
   byId('btnClearHistory').addEventListener('click', async () => {
