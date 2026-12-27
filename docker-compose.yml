@@ -1,0 +1,14 @@
+services:
+  veriklaim-pro:
+    build: .
+    container_name: veriklaim-pro-rs
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    volumes:
+      - veriklaim_data:/app/data
+
+volumes:
+  veriklaim_data:

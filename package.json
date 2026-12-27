@@ -1,0 +1,30 @@
+{
+  "name": "veriklaim-pro",
+  "version": "5.0.0",
+  "description": "VeriKlaimPro — Sistem Verifikasi Mandiri Internal RS Pra-VEDIKA BPJS Kesehatan (52 Aturan BAK, CDI, INA-CBG, Offline-First & Backend Intranet RS)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "server": "node server/index.js",
+    "start": "npm run build && node server/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "pdfjs-dist": "^4.10.38",
+    "tesseract.js": "^5.1.1"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "supertest": "^7.0.0",
+    "tailwindcss": "^3.4.17",
+    "vite": "^6.2.0",
+    "vitest": "^3.1.1"
+  }
+}

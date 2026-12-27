@@ -1,0 +1,10 @@
+{
+  "name": "VeriKlaimPro — Verifikasi Mandiri Internal RS",
+  "short_name": "VeriKlaimPro",
+  "description": "Audit pra-VEDIKA BPJS Kesehatan, 52 Aturan BAK, Optimasi CDI, Pembanding INA-CBG & Mode Luring RS.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0d9488",
+  "lang": "id"
+}
